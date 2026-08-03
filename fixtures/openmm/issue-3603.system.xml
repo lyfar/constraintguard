@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<System openmmVersion="8.5.2" type="System" version="1">
+	<PeriodicBoxVectors>
+		<A x="2" y="0" z="0"/>
+		<B x="0" y="2" z="0"/>
+		<C x="0" y="0" z="2"/>
+	</PeriodicBoxVectors>
+	<Particles>
+		<Particle mass="50"/>
+		<Particle mass="50"/>
+		<Particle mass="50"/>
+		<Particle mass="50"/>
+	</Particles>
+	<Constraints>
+		<Constraint d=".4904" p1="0" p2="1"/>
+		<Constraint d=".6019" p1="0" p2="2"/>
+		<Constraint d=".2719" p1="1" p2="2"/>
+		<Constraint d=".7237" p1="3" p2="1"/>
+		<Constraint d=".5376" p1="3" p2="2"/>
+	</Constraints>
+	<Forces/>
+</System>

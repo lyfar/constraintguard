@@ -1,0 +1,227 @@
+{
+  "schema_version": "constraintguard-repro-v0",
+  "generated_at": "2026-08-03T17:29:34.386Z",
+  "tool": {
+    "name": "ConstraintGuard viewer",
+    "ui_version": "0.1.0"
+  },
+  "checker": {
+    "source": "wasm",
+    "note": "Computed in-browser by the Rust/WASM checker in a Web Worker."
+  },
+  "input_graph": {
+    "schema_version": "constraintguard-graph-v0",
+    "source": {
+      "name": "impossible-triangle",
+      "format": "fixture",
+      "sha256": "d9f01d1d088d196a7a120c9027901ab48dd68c50c22f5ec96da62b88e4a11f16",
+      "engine": "OpenMM",
+      "engine_version": "8.5.2"
+    },
+    "atoms": [
+      {
+        "id": 0,
+        "element": "X",
+        "label": "A",
+        "position_nm": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "element": "X",
+        "label": "B",
+        "position_nm": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 2,
+        "element": "X",
+        "label": "C",
+        "position_nm": [
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "c01",
+        "atom_ids": [
+          0,
+          1
+        ],
+        "original_value": "1.0",
+        "original_unit": "nm",
+        "normalized_nm": "1.0"
+      },
+      {
+        "id": "c02",
+        "atom_ids": [
+          0,
+          2
+        ],
+        "original_value": "1.0",
+        "original_unit": "nm",
+        "normalized_nm": "1.0"
+      },
+      {
+        "id": "c12",
+        "atom_ids": [
+          1,
+          2
+        ],
+        "original_value": "3.0",
+        "original_unit": "nm",
+        "normalized_nm": "3.0"
+      }
+    ]
+  },
+  "diagnostic_result": {
+    "schema_version": "constraintguard-diagnostic-v0",
+    "run_id": "constraintguard-wasm",
+    "created_at": "1970-01-01T00:00:00Z",
+    "source": {
+      "name": "impossible-triangle",
+      "format": "fixture",
+      "sha256": "d9f01d1d088d196a7a120c9027901ab48dd68c50c22f5ec96da62b88e4a11f16",
+      "engine": "OpenMM",
+      "engine_version": "8.5.2"
+    },
+    "summary": {
+      "status": "fail",
+      "finding_count": 1,
+      "scan_ms": 0,
+      "coverage": {
+        "exact_complete_triangles_examined": 1,
+        "openmm_bounded_hinge_components_recognized": 0,
+        "openmm_hinge_numerical_screens_evaluated": 0,
+        "openmm_hinge_static_warnings": 0
+      }
+    },
+    "model": {
+      "atoms": [
+        {
+          "id": 0,
+          "element": "X",
+          "label": "A",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "element": "X",
+          "label": "B",
+          "position": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2,
+          "element": "X",
+          "label": "C",
+          "position": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "id": "c01",
+          "atom_ids": [
+            0,
+            1
+          ],
+          "target_distance": 1,
+          "unit": "nm"
+        },
+        {
+          "id": "c02",
+          "atom_ids": [
+            0,
+            2
+          ],
+          "target_distance": 1,
+          "unit": "nm"
+        },
+        {
+          "id": "c12",
+          "atom_ids": [
+            1,
+            2
+          ],
+          "target_distance": 3,
+          "unit": "nm"
+        }
+      ]
+    },
+    "findings": [
+      {
+        "id": "triangle-0-1-2",
+        "severity": "error",
+        "kind": "exact_infeasibility",
+        "title": "Impossible constrained triangle",
+        "explanation": "The three exact target distances cannot occur in Euclidean space.",
+        "atom_ids": [
+          0,
+          1,
+          2
+        ],
+        "constraint_ids": [
+          "c01",
+          "c02",
+          "c12"
+        ],
+        "evidence": {
+          "predicate": "anchored Gram matrix is positive semidefinite",
+          "result": "false",
+          "classification": "impossible",
+          "gram_determinant_exact": {
+            "approximate": -11.25,
+            "denominator": "4",
+            "numerator": "-45"
+          },
+          "triangle_margin_exact": {
+            "approximate": -1,
+            "denominator": "1",
+            "numerator": "-1"
+          }
+        },
+        "limitations": [
+          "This exact check covers a complete three-vertex constraint subgraph.",
+          "It does not solve arbitrary sparse or noisy distance completion."
+        ],
+        "remediation": {
+          "action": "Correct at least one target distance before creating the simulation context.",
+          "automatic": false
+        }
+      }
+    ],
+    "provenance": {
+      "tool_version": "0.1.0",
+      "math_sources": [
+        "Lean Pool #271 DistanceGeometry.schoenberg",
+        "Lean Pool #271 cayleyMenger_det_triangle",
+        "Lean Pool #271 cayleyMenger_det_triangle_centeredGram"
+      ],
+      "limitations": [
+        "Exact findings cover complete three-vertex constraint subgraphs only.",
+        "The diagnostic does not solve arbitrary sparse or noisy distance completion.",
+        "The diagnostic does not certify a floating-point constraint solver."
+      ]
+    }
+  }
+}

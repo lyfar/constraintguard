@@ -1,0 +1,22 @@
+{
+  "schema_version": "constraintguard-graph-v0",
+  "source": {
+    "name": "arbitrary-square",
+    "format": "fixture",
+    "sha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+    "engine": "OpenMM",
+    "engine_version": "8.5.2"
+  },
+  "atoms": [
+    {"id": 0, "element": "X", "label": "A", "position_nm": [0.0, 0.0, 0.0]},
+    {"id": 1, "element": "X", "label": "B", "position_nm": [1.0, 0.0, 0.0]},
+    {"id": 2, "element": "X", "label": "C", "position_nm": [1.0, 1.0, 0.0]},
+    {"id": 3, "element": "X", "label": "D", "position_nm": [0.0, 1.0, 0.0]}
+  ],
+  "constraints": [
+    {"id": "c01", "atom_ids": [0, 1], "original_value": "1.0", "original_unit": "nm", "normalized_nm": "1.0"},
+    {"id": "c12", "atom_ids": [1, 2], "original_value": "1.0", "original_unit": "nm", "normalized_nm": "1.0"},
+    {"id": "c23", "atom_ids": [2, 3], "original_value": "1.0", "original_unit": "nm", "normalized_nm": "1.0"},
+    {"id": "c30", "atom_ids": [3, 0], "original_value": "1.0", "original_unit": "nm", "normalized_nm": "1.0"}
+  ]
+}

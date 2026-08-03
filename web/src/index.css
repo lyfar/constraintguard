@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans/index.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+/*
+  ConstraintGuard design system — "calm laboratory instrument".
+  Not the default shadcn look: engineering type (IBM Plex), a graphite
+  neutral scale, tight instrument radii, one restrained cyan accent, and
+  severity tokens that are always reinforced by icon + label + shape in the
+  components (never color alone). Dials: variance 5, motion 3, density 7.
+*/
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  /* Surfaces — warm bone/paper, like an instrument panel under lab light */
+  --bg: 45 24% 96%;
+  --bg-sunken: 45 20% 92%;
+  --panel: 45 30% 99%;
+  --panel-raised: 0 0% 100%;
+  --border: 40 12% 82%;
+  --border-strong: 40 12% 70%;
+
+  /* Ink — tuned for WCAG AA (>=4.5:1) on panel/paper surfaces */
+  --ink: 220 20% 14%;
+  --ink-muted: 220 12% 34%;
+  --ink-faint: 220 10% 42%;
+
+  /* Accent — a single desaturated instrument cyan */
+  --accent: 188 68% 30%;
+  --accent-ink: 188 72% 22%;
+  --accent-soft: 188 46% 90%;
+  --ring: 188 62% 38%;
+
+  /* Severity — foregrounds pass AA on their own soft backgrounds; the
+     components add icon + label + shape so meaning never rides on color. */
+  --sev-error: 8 74% 37%;
+  --sev-error-soft: 8 62% 93%;
+  --sev-warning: 32 88% 29%;
+  --sev-warning-soft: 38 72% 90%;
+  --sev-info: 205 72% 33%;
+  --sev-info-soft: 205 60% 93%;
+  --sev-ok: 168 62% 25%;
+  --sev-ok-soft: 168 44% 91%;
+
+  --grid-line: 40 14% 88%;
+  --shadow-color: 220 40% 20%;
+}
+
+[data-theme="dark"] {
+  /* Surfaces — graphite, cool and low-glare */
+  --bg: 220 24% 8%;
+  --bg-sunken: 220 26% 6%;
+  --panel: 220 20% 11%;
+  --panel-raised: 220 18% 14%;
+  --border: 220 14% 20%;
+  --border-strong: 220 12% 30%;
+
+  --ink: 210 24% 92%;
+  --ink-muted: 214 12% 66%;
+  --ink-faint: 214 12% 58%;
+
+  --accent: 186 60% 52%;
+  --accent-ink: 186 70% 74%;
+  --accent-soft: 188 40% 18%;
+  --ring: 186 62% 52%;
+
+  --sev-error: 6 86% 72%;
+  --sev-error-soft: 6 38% 18%;
+  --sev-warning: 36 84% 58%;
+  --sev-warning-soft: 34 46% 18%;
+  --sev-info: 200 72% 62%;
+  --sev-info-soft: 202 44% 18%;
+  --sev-ok: 166 58% 52%;
+  --sev-ok-soft: 168 40% 16%;
+
+  --grid-line: 220 16% 14%;
+  --shadow-color: 220 60% 2%;
+}
+
+@theme inline {
+  --color-bg: hsl(var(--bg));
+  --color-bg-sunken: hsl(var(--bg-sunken));
+  --color-panel: hsl(var(--panel));
+  --color-panel-raised: hsl(var(--panel-raised));
+  --color-border: hsl(var(--border));
+  --color-border-strong: hsl(var(--border-strong));
+
+  --color-ink: hsl(var(--ink));
+  --color-ink-muted: hsl(var(--ink-muted));
+  --color-ink-faint: hsl(var(--ink-faint));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-ink: hsl(var(--accent-ink));
+  --color-accent-soft: hsl(var(--accent-soft));
+  --color-ring: hsl(var(--ring));
+
+  --color-sev-error: hsl(var(--sev-error));
+  --color-sev-error-soft: hsl(var(--sev-error-soft));
+  --color-sev-warning: hsl(var(--sev-warning));
+  --color-sev-warning-soft: hsl(var(--sev-warning-soft));
+  --color-sev-info: hsl(var(--sev-info));
+  --color-sev-info-soft: hsl(var(--sev-info-soft));
+  --color-sev-ok: hsl(var(--sev-ok));
+  --color-sev-ok-soft: hsl(var(--sev-ok-soft));
+
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Tight instrument radii, not shadcn pills */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --shadow-panel: 0 1px 2px hsl(var(--shadow-color) / 0.06),
+    0 8px 24px -12px hsl(var(--shadow-color) / 0.24);
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: "cv05", "ss01";
+  }
+
+  body {
+    margin: 0;
+    background-color: hsl(var(--bg));
+    color: hsl(var(--ink));
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /*
+    Faint engineering grid — instrument panel texture. Rendered on a fixed layer
+    BEHIND all content (over a solid body background) rather than as the body's
+    own background-image, so automated contrast tools can still resolve the
+    opaque surface stack behind text.
+  */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(hsl(var(--grid-line) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line) / 0.5) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: -1px -1px;
+  }
+
+  /* Tabular figures for all numeric data */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.28);
+  }
+
+  /* Motion intensity 3 — subtle, and honored only when the user allows it */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  @keyframes cg-rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .cg-rise {
+    animation: cg-rise 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Diagonal hatch — a shape signal for severity that works without color */
+  .hatch-error {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      hsl(var(--sev-error) / 0.5) 0 1.5px,
+      transparent 1.5px 6px
+    );
+  }
+  .hatch-warning {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      hsl(var(--sev-warning) / 0.5) 0 1.5px,
+      transparent 1.5px 6px
+    );
+  }
+}

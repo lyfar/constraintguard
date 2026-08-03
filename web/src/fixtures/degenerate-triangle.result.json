@@ -1,0 +1,71 @@
+{
+  "schema_version": "constraintguard-diagnostic-v0",
+  "run_id": "demo-degenerate-triangle",
+  "created_at": "2026-07-28T00:00:00+08:00",
+  "source": {
+    "name": "degenerate-triangle",
+    "format": "fixture",
+    "sha256": "925ae2af1ce64249771db6a00eb3f9d857fbaa909e9a2baf16db4d9ffd4e5387",
+    "engine": "OpenMM",
+    "engine_version": "8.5.2"
+  },
+  "summary": {
+    "status": "warn",
+    "finding_count": 1,
+    "scan_ms": 0.2,
+    "coverage": {
+      "exact_complete_triangles_examined": 1,
+      "openmm_bounded_hinge_components_recognized": 0,
+      "openmm_hinge_numerical_screens_evaluated": 0,
+      "openmm_hinge_static_warnings": 0
+    }
+  },
+  "model": {
+    "atoms": [
+      {"id": 0, "element": "X", "label": "A", "position": [0.0, 0.0, 0.0]},
+      {"id": 1, "element": "X", "label": "B", "position": [1.0, 0.0, 0.0]},
+      {"id": 2, "element": "X", "label": "C", "position": [2.0, 0.0, 0.0]}
+    ],
+    "constraints": [
+      {"id": "c01", "atom_ids": [0, 1], "target_distance": 1.0, "unit": "nm"},
+      {"id": "c02", "atom_ids": [0, 2], "target_distance": 2.0, "unit": "nm"},
+      {"id": "c12", "atom_ids": [1, 2], "target_distance": 1.0, "unit": "nm"}
+    ]
+  },
+  "findings": [
+    {
+      "id": "degenerate-0-1-2",
+      "severity": "warning",
+      "kind": "degeneracy",
+      "title": "Degenerate (collinear) constrained triangle",
+      "explanation": "The target distances 1, 2, 1 satisfy the triangle inequality only with equality, so the three atoms are forced to be collinear and enclose zero area. The configuration is realizable but rank-deficient, which can stall a constraint solver.",
+      "atom_ids": [0, 1, 2],
+      "constraint_ids": ["c01", "c02", "c12"],
+      "evidence": {
+        "predicate": "anchored Gram matrix is positive semidefinite and rank-deficient",
+        "result": "true (rank 1)",
+        "gram_determinant": 0.0,
+        "triangle_margin": 0.0
+      },
+      "limitations": [
+        "This exact check covers a complete three-vertex constraint subgraph.",
+        "It does not solve arbitrary sparse or noisy distance completion."
+      ],
+      "remediation": {
+        "action": "Perturb one target distance to give the triangle non-zero area, or confirm the collinear geometry is intended before creating the simulation Context.",
+        "automatic": false
+      }
+    }
+  ],
+  "provenance": {
+    "tool_version": "0.1.0",
+    "math_sources": [
+      "Lean Pool #271 DistanceGeometry.schoenberg",
+      "Lean Pool #271 Cayley-Menger triangle identity"
+    ],
+    "limitations": [
+      "The diagnostic does not certify a floating-point constraint solver.",
+      "The fixture contains no biological or clinical claim."
+    ]
+  }
+}

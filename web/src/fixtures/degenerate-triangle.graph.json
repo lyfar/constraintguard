@@ -1,0 +1,20 @@
+{
+  "schema_version": "constraintguard-graph-v0",
+  "source": {
+    "name": "degenerate-triangle",
+    "format": "fixture",
+    "sha256": "925ae2af1ce64249771db6a00eb3f9d857fbaa909e9a2baf16db4d9ffd4e5387",
+    "engine": "OpenMM",
+    "engine_version": "8.5.2"
+  },
+  "atoms": [
+    {"id": 0, "element": "X", "label": "A", "position_nm": [0.0, 0.0, 0.0]},
+    {"id": 1, "element": "X", "label": "B", "position_nm": [1.0, 0.0, 0.0]},
+    {"id": 2, "element": "X", "label": "C", "position_nm": [2.0, 0.0, 0.0]}
+  ],
+  "constraints": [
+    {"id": "c01", "atom_ids": [0, 1], "original_value": "1.0", "original_unit": "nm", "normalized_nm": "1.0"},
+    {"id": "c02", "atom_ids": [0, 2], "original_value": "2.0", "original_unit": "nm", "normalized_nm": "2.0"},
+    {"id": "c12", "atom_ids": [1, 2], "original_value": "1.0", "original_unit": "nm", "normalized_nm": "1.0"}
+  ]
+}

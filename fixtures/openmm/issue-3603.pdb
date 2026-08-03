@@ -1,0 +1,6 @@
+REMARK   ConstraintGuard authored particle-order replay of OpenMM issue 3603
+ATOM      1  X1  CGR A   1      55.660  77.280  32.130  1.00  0.00           V
+ATOM      2  X2  CGR A   1      54.940  79.730  36.310  1.00  0.00           V
+ATOM      3  X3  CGR A   1      53.540  77.880  37.730  1.00  0.00           V
+ATOM      4  X4  CGR A   1      52.950  78.110  43.070  1.00  0.00           V
+END

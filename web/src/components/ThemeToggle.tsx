@@ -1,0 +1,23 @@
+import { MoonIcon, SunIcon } from "@phosphor-icons/react";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/hooks/useTheme";
+
+export function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  const next = theme === "dark" ? "light" : "dark";
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggle}
+      aria-label={`Switch to ${next} theme`}
+      title={`Switch to ${next} theme`}
+    >
+      {theme === "dark" ? (
+        <SunIcon weight="bold" className="size-4.5" aria-hidden />
+      ) : (
+        <MoonIcon weight="bold" className="size-4.5" aria-hidden />
+      )}
+    </Button>
+  );
+}

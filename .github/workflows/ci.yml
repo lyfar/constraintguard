@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+        with:
+          cache: true
+      - run: rustup component add --toolchain 1.96.0 rustfmt clippy
+      - run: uv sync --frozen
+      - run: mise run check
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+        with:
+          cache: true
+      - run: rustup target add wasm32-unknown-unknown
+      - run: uv sync --frozen
+      - run: mise run wasm-build
+      - name: Record this runner's canonical WASM build
+        run: |
+          sha256sum \
+            crates/constraintguard-wasm/pkg/wasm_bg.wasm \
+            crates/constraintguard-wasm/pkg/wasm.js \
+            crates/constraintguard-wasm/pkg/package.json \
+            > "$RUNNER_TEMP/constraintguard-wasm.sha256"
+      - run: bun install --cwd web --frozen-lockfile --ignore-scripts
+      - run: mise run wasm-parity
+      - run: mise run web-check
+      - run: mise run web-build
+      - name: Verify deploy headers are present in the static output
+        run: cmp web/public/_headers web/dist/_headers
+      - name: Verify third-party notices ship unchanged
+        run: |
+          cmp THIRD_PARTY_NOTICES.md web/public/THIRD_PARTY_NOTICES.txt
+          cmp web/public/THIRD_PARTY_NOTICES.txt web/dist/THIRD_PARTY_NOTICES.txt
+      - run: bunx playwright install --with-deps chromium
+        working-directory: web
+      - run: bun run --cwd web e2e
+      - name: Verify repeated WASM builds are stable on this runner
+        run: sha256sum --check "$RUNNER_TEMP/constraintguard-wasm.sha256"

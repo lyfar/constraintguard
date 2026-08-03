@@ -1,0 +1,23 @@
+{
+  "schema_version": "constraintguard-openmm-batch-v0",
+  "items": [
+    {
+      "id": "feasible",
+      "system": "../fixtures/corpus/smoke/feasible-triangle.system.xml",
+      "pdb": "../fixtures/corpus/smoke/feasible-triangle.pdb",
+      "engine_version": "offline-example"
+    },
+    {
+      "id": "degenerate",
+      "system": "../fixtures/openmm/degenerate-linear.system.xml",
+      "pdb": "../fixtures/openmm/degenerate-linear.pdb",
+      "engine_version": "offline-example"
+    },
+    {
+      "id": "impossible",
+      "system": "../fixtures/openmm/impossible-triangle.system.xml",
+      "pdb": "../fixtures/openmm/impossible-triangle.pdb",
+      "engine_version": "offline-example"
+    }
+  ]
+}

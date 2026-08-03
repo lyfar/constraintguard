@@ -1,0 +1,38 @@
+{
+  "schema_version": "constraintguard-graph-v0",
+  "source": {
+    "name": "impossible-triangle.system.xml+impossible-triangle.pdb",
+    "format": "openmm-system-xml+pdb",
+    "sha256": "7281eb2fdd735d03f5acf7fdf91f051ebf5828e9649f1c2a306ddd21ab23e12e",
+    "engine": "OpenMM",
+    "engine_version": "8.5.2"
+  },
+  "atoms": [
+    {"id": 0, "element": "H", "position_nm": [0.0, 0.0, 0.0], "label": "H1"},
+    {"id": 1, "element": "H", "position_nm": [1.0, 0.0, 0.0], "label": "H2"},
+    {"id": 2, "element": "H", "position_nm": [0.0, 1.0, 0.0], "label": "H3"}
+  ],
+  "constraints": [
+    {
+      "id": "openmm-constraint-0",
+      "atom_ids": [0, 1],
+      "original_value": "1",
+      "original_unit": "nm",
+      "normalized_nm": "1"
+    },
+    {
+      "id": "openmm-constraint-1",
+      "atom_ids": [0, 2],
+      "original_value": "1",
+      "original_unit": "nm",
+      "normalized_nm": "1"
+    },
+    {
+      "id": "openmm-constraint-2",
+      "atom_ids": [1, 2],
+      "original_value": "3",
+      "original_unit": "nm",
+      "normalized_nm": "3"
+    }
+  ]
+}

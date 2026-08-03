@@ -1,0 +1,31 @@
+{
+  "schema_version": "constraintguard-graph-v0",
+  "source": {
+    "name": "two-bond-real.constraint.json",
+    "format": "lammps-constraint-fixture-v0",
+    "sha256": "4dcc2fc526998236b818827d88d86145e27ea312c0aff36281d2079ebb8f45bb",
+    "engine": "LAMMPS",
+    "engine_version": "4 Jul 2026 - Development - d3b14f6"
+  },
+  "atoms": [
+    {"id": 0, "element": "H", "label": "1", "position_nm": [0.0, 0.0, 0.0]},
+    {"id": 1, "element": "H", "label": "2", "position_nm": [-0.1, 0.0, 0.0]},
+    {"id": 2, "element": "H", "label": "3", "position_nm": [0.0, 0.1, 0.0]}
+  ],
+  "constraints": [
+    {
+      "id": "shake-bond-1",
+      "atom_ids": [0, 1],
+      "original_value": "1",
+      "original_unit": "angstrom",
+      "normalized_nm": "0.1"
+    },
+    {
+      "id": "shake-bond-2",
+      "atom_ids": [0, 2],
+      "original_value": "1",
+      "original_unit": "angstrom",
+      "normalized_nm": "0.1"
+    }
+  ]
+}

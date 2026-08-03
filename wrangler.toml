@@ -1,0 +1,4 @@
+name = "constraintguard"
+pages_build_output_dir = "web/dist"
+compatibility_date = "2026-08-03"
+send_metrics = false

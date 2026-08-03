@@ -1,0 +1,38 @@
+{
+  "schema_version": "constraintguard-graph-v0",
+  "source": {
+    "name": "degenerate-linear.system.xml+degenerate-linear.pdb",
+    "format": "openmm-system-xml+pdb",
+    "sha256": "cdb005a608ce3481a1378db7f35b6ead93520cde2c4fad5f8b0f333a1f1a7241",
+    "engine": "OpenMM",
+    "engine_version": "8.5.2"
+  },
+  "atoms": [
+    {"id": 0, "element": "H", "position_nm": [0.0, 0.0, 0.0], "label": "H1"},
+    {"id": 1, "element": "H", "position_nm": [1.0, 0.0, 0.0], "label": "H2"},
+    {"id": 2, "element": "H", "position_nm": [2.0, 0.0, 0.0], "label": "H3"}
+  ],
+  "constraints": [
+    {
+      "id": "openmm-constraint-0",
+      "atom_ids": [0, 1],
+      "original_value": "1",
+      "original_unit": "nm",
+      "normalized_nm": "1"
+    },
+    {
+      "id": "openmm-constraint-1",
+      "atom_ids": [1, 2],
+      "original_value": "1",
+      "original_unit": "nm",
+      "normalized_nm": "1"
+    },
+    {
+      "id": "openmm-constraint-2",
+      "atom_ids": [0, 2],
+      "original_value": "2",
+      "original_unit": "nm",
+      "normalized_nm": "2"
+    }
+  ]
+}

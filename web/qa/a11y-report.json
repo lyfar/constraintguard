@@ -1,0 +1,12 @@
+{
+  "light": {
+    "totalViolations": 0,
+    "seriousOrCritical": 0,
+    "violations": []
+  },
+  "dark": {
+    "totalViolations": 0,
+    "seriousOrCritical": 0,
+    "violations": []
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <!--
+      This is an honest compatibility policy for the current local-only build.
+      3Dmol and the inline theme bootstrap still require unsafe script/style
+      capabilities; the release receipt records those exceptions.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:"
+    />
+    <meta
+      name="description"
+      content="ConstraintGuard — a free, open-source local checker for bounded molecular distance-constraint failures."
+    />
+    <title>ConstraintGuard · Local molecular constraint checker</title>
+    <script>
+      // Apply persisted theme before paint to avoid a flash.
+      (() => {
+        try {
+          const stored = localStorage.getItem("cg-theme");
+          const theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (_e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

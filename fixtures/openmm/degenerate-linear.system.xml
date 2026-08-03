@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<System type="System" version="1">
+  <Particles>
+    <Particle mass="1.008"/>
+    <Particle mass="1.008"/>
+    <Particle mass="1.008"/>
+  </Particles>
+  <Constraints>
+    <Constraint d="1" p1="0" p2="1"/>
+    <Constraint d="1" p1="1" p2="2"/>
+    <Constraint d="2" p1="0" p2="2"/>
+  </Constraints>
+  <Forces/>
+</System>

@@ -1,0 +1,22 @@
+{
+  "name": "@constraintguard/constraintguard-wasm",
+  "type": "module",
+  "description": "WebAssembly interface for the ConstraintGuard diagnostic core",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lyfar/constraintguard"
+  },
+  "files": [
+    "wasm_bg.wasm",
+    "wasm.js",
+    "wasm.d.ts"
+  ],
+  "main": "wasm.js",
+  "homepage": "https://constraintguard.lyfar.com",
+  "types": "wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
