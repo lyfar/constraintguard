@@ -21,7 +21,7 @@ constraintguard-benchmark = "constraintguard.benchmark.cli:main"
 dev = [
   "jsonschema[format-nongpl]>=4.25.1,<5",
   "openmm==8.5.2",
-  "pytest>=8.4.1,<9",
+  "pytest>=9.0.3,<10",
   "ruff>=0.12.5,<1",
 ]
 
