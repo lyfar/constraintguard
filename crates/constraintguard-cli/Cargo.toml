@@ -1,0 +1,21 @@
+[package]
+name = "constraintguard-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Native CLI for bounded ConstraintGuard graph diagnostics"
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+anyhow = "1.0.98"
+clap = { version = "4.5.41", features = ["derive"] }
+constraintguard-core = { path = "../constraintguard-core" }
+serde_json = "1.0.141"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

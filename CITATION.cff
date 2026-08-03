@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use ConstraintGuard, cite the software and the exact release tag."
+title: ConstraintGuard
+type: software
+authors:
+  - given-names: Egor
+    family-names: Lyfar
+version: 0.1.0
+date-released: 2026-08-04
+license: Apache-2.0
+repository-code: "https://github.com/lyfar/constraintguard"
+url: "https://constraintguard.lyfar.com"
+abstract: >-
+  Experimental local checker for exact complete-triangle molecular distance
+  constraints and one pinned OpenMM numerical warning profile.
+keywords:
+  - molecular simulation
+  - distance constraints
+  - OpenMM
+  - exact arithmetic
+  - WebAssembly

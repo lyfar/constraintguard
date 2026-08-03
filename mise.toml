@@ -1,0 +1,55 @@
+[tools]
+"aqua:wasm-bindgen/wasm-pack" = "0.15.0"
+bun = "1.3.13"
+python = "3.12"
+rust = "1.96.0"
+uv = "0.11.32"
+
+[tasks.check]
+description = "Run the complete lightweight integration gate"
+run = [
+  "cargo fmt --all --check",
+  "cargo clippy --workspace --all-targets --all-features -- -D warnings",
+  "cargo test --workspace --all-features",
+  "uv run ruff check .",
+  "uv run ruff format --check .",
+  "uv run pytest",
+  "uv run python -m constraintguard.cli validate-fixtures",
+]
+
+[tasks.schemas]
+description = "Validate schemas and demo fixtures"
+run = "uv run python -m constraintguard.cli validate-fixtures"
+
+[tasks.wasm-build]
+description = "Build the path-remapped browser WASM package"
+run = "scripts/build-wasm.sh"
+
+[tasks.wasm-parity]
+description = "Compare the generated WASM package with native Rust and Python adapters"
+depends = ["wasm-build"]
+run = "node web/scripts/wasm-parity.mjs"
+
+[tasks.web-check]
+description = "Run the static and unit gates for the open checker"
+run = [
+  "bun --cwd web lint",
+  "bun --cwd web typecheck",
+  "bun --cwd web test",
+]
+
+[tasks.web-build]
+description = "Build the production static checker"
+run = "bun --cwd web build"
+
+[tasks.web-smoke]
+description = "Run the production browser WASM and no-egress smoke test"
+run = "bun --cwd web e2e -- tests/e2e/no-egress.spec.ts"
+
+[tasks.frontend]
+description = "Run open checker static, unit, parity, and production-build gates"
+run = [
+  "mise run wasm-parity",
+  "mise run web-check",
+  "mise run web-build",
+]

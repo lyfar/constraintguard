@@ -1,0 +1,23 @@
+[package]
+name = "constraintguard-wasm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+license.workspace = true
+description = "WebAssembly interface for the ConstraintGuard diagnostic core"
+repository.workspace = true
+homepage.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+constraintguard-core = { path = "../constraintguard-core" }
+quick-xml = "0.41"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+wasm-bindgen = "0.2"
+
+[dev-dependencies]
+serde_json = "1"

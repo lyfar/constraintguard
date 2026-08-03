@@ -1,0 +1,864 @@
+{
+  "description": "Independent RCSB PDB entries selected from a pinned PDBFixer regression candidate list and successfully prepared with one pinned OpenMM recipe.",
+  "entries": [
+    {
+      "id": "rcsb-110d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "bf0171c61946856022409d7a8c0c2d6bad7805e9b7f671fee2ad27960932f117",
+      "source_url": "https://files.rcsb.org/download/110D.pdb"
+    },
+    {
+      "id": "rcsb-116d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "ab93eca80ebc9cf6ae0fc27815dcb473b7d7c5e82a93bf83e1c195c0be742c0a",
+      "source_url": "https://files.rcsb.org/download/116D.pdb"
+    },
+    {
+      "id": "rcsb-117d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "228a95ee1c444066bef58a84ba42355ff1b4e762104e495d72b87a42bceced43",
+      "source_url": "https://files.rcsb.org/download/117D.pdb"
+    },
+    {
+      "id": "rcsb-118d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "abb380477592f71fa5769376934be30f522df5337ee365a7d4240a74d82cfe04",
+      "source_url": "https://files.rcsb.org/download/118D.pdb"
+    },
+    {
+      "id": "rcsb-134d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "bddc15abfeaf226c9723dbdd9a7c4c178be16c53f06c7ffacc18ca80fd45e493",
+      "source_url": "https://files.rcsb.org/download/134D.pdb"
+    },
+    {
+      "id": "rcsb-135d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "5c6d0d4a9677efbaa15578b56b9700d994f25f5cb6c8367b9c417bc980a9552c",
+      "source_url": "https://files.rcsb.org/download/135D.pdb"
+    },
+    {
+      "id": "rcsb-136d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "8d853746eceb4ebf793e12b36a3137478bde02c6493c120b699dbd19656a389b",
+      "source_url": "https://files.rcsb.org/download/136D.pdb"
+    },
+    {
+      "id": "rcsb-138d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "9ca08720b9c79abcdeabd347fb6e4bf4b005f6ba122968005a31ac8694d01a5f",
+      "source_url": "https://files.rcsb.org/download/138D.pdb"
+    },
+    {
+      "id": "rcsb-143d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "c7bde4c4300704daadc77e280bd8736cce0e984e73f56b9f2ec1652ddef5ccf8",
+      "source_url": "https://files.rcsb.org/download/143D.pdb"
+    },
+    {
+      "id": "rcsb-148d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "68e375c5b5043d522a239d1735ed57c1a6b13c2648591aa629677a62d891255c",
+      "source_url": "https://files.rcsb.org/download/148D.pdb"
+    },
+    {
+      "id": "rcsb-151d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "eabe564c533fee848d1335a0a434af505bfcabaecb4355e805b72f239ebd41af",
+      "source_url": "https://files.rcsb.org/download/151D.pdb"
+    },
+    {
+      "id": "rcsb-152d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "e0c7171e9ec34d1c6f1624733ad834f0fa156788f657fadd82d041332998a89b",
+      "source_url": "https://files.rcsb.org/download/152D.pdb"
+    },
+    {
+      "id": "rcsb-177d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "f083a3f7d73489fdb5fd3ed15a14c330f881506222dbcc2c43d11d3d942597ae",
+      "source_url": "https://files.rcsb.org/download/177D.pdb"
+    },
+    {
+      "id": "rcsb-17ra",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "6e89b8905c3e638f3e93f2d3913223e002c16a0a4a695cad0c115dd4ade1efbe",
+      "source_url": "https://files.rcsb.org/download/17RA.pdb"
+    },
+    {
+      "id": "rcsb-183d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "af882cc6549427596fddf916919053170cb484cfbb218fd7d1f20fa8e2892be4",
+      "source_url": "https://files.rcsb.org/download/183D.pdb"
+    },
+    {
+      "id": "rcsb-184d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "c292d5b0abeb9c304d9008ec859026ef96670013fc1d6bf4a399e5789256d65f",
+      "source_url": "https://files.rcsb.org/download/184D.pdb"
+    },
+    {
+      "id": "rcsb-186d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "13249f6bf9919f0ecd1540000b10137f5bbe97bf2e8727628a991a4382f85207",
+      "source_url": "https://files.rcsb.org/download/186D.pdb"
+    },
+    {
+      "id": "rcsb-187d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "fa9aa99f564c562f14189405b1b591f18a9906951f2120bfc0ef698848411b87",
+      "source_url": "https://files.rcsb.org/download/187D.pdb"
+    },
+    {
+      "id": "rcsb-188d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "68d72b8f8f34c953bc1158a19f314f8c407f9e5d4434936886a197163a96b0e8",
+      "source_url": "https://files.rcsb.org/download/188D.pdb"
+    },
+    {
+      "id": "rcsb-189d",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "b4ecdd47267e3bc57aafa76b64de4168539ca115ccaffd639a1d3379529caa2e",
+      "source_url": "https://files.rcsb.org/download/189D.pdb"
+    },
+    {
+      "id": "rcsb-1a11",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "f7f101fba570ef68b34164949133ad6c2a7637fdafb17f2c1f65a2ba645dbebc",
+      "source_url": "https://files.rcsb.org/download/1A11.pdb"
+    },
+    {
+      "id": "rcsb-1a13",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "c53ef32978d35f3905ad976e1f412bff773d9936453d7a4e96ebd6880db35e1d",
+      "source_url": "https://files.rcsb.org/download/1A13.pdb"
+    },
+    {
+      "id": "rcsb-1a1p",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "240f754ec690e543760e1726fb43e2a2b381cf0abd35b442962af8a3d868166c",
+      "source_url": "https://files.rcsb.org/download/1A1P.pdb"
+    },
+    {
+      "id": "rcsb-1a3p",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "e5a19f367ac3bac148cf9ad464d76dd66bd9aba8187dfd4fad6354a74059a82b",
+      "source_url": "https://files.rcsb.org/download/1A3P.pdb"
+    },
+    {
+      "id": "rcsb-1a51",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "3b7674d7a073ae60afd0d1b19bee74b02e7868d7f5663d1e2ab043585289af17",
+      "source_url": "https://files.rcsb.org/download/1A51.pdb"
+    },
+    {
+      "id": "rcsb-1a60",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "376f697769dd61ba07c734bdecc296f2ac5712047d80182a8ad00ea803780d02",
+      "source_url": "https://files.rcsb.org/download/1A60.pdb"
+    },
+    {
+      "id": "rcsb-1a83",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "91315c0b1b9712cd724a704e5a979cd5899cc659b11e2de1b2c9d7f429dacbb5",
+      "source_url": "https://files.rcsb.org/download/1A83.pdb"
+    },
+    {
+      "id": "rcsb-1a9l",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "68c1576ad8162edf4d7f51400884baa7a2e78f274d6e2abc7e39db85e8d49ff4",
+      "source_url": "https://files.rcsb.org/download/1A9L.pdb"
+    },
+    {
+      "id": "rcsb-1aaf",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "36b039f771ebb52419a3490b5460451e0528c88927b6b3e8b52fd6239b063a96",
+      "source_url": "https://files.rcsb.org/download/1AAF.pdb"
+    },
+    {
+      "id": "rcsb-1ab1",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "505c869e8cf44e2f08f346cf326a72367e8ce29936ff20286bbf227cd34778d2",
+      "source_url": "https://files.rcsb.org/download/1AB1.pdb"
+    },
+    {
+      "id": "rcsb-1abz",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "8d4f2e92d9c26dbb4c03a7ad48a7e0aa4c4f6dd96206688ab95f5bc0cbd29b89",
+      "source_url": "https://files.rcsb.org/download/1ABZ.pdb"
+    },
+    {
+      "id": "rcsb-1ac7",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "38a87d0af5c81fb9142cd57521b5f55a1e55c13b9845aa4948c46f59c89e70b3",
+      "source_url": "https://files.rcsb.org/download/1AC7.pdb"
+    },
+    {
+      "id": "rcsb-1acw",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "6015d418538a9b01368128de99e9c035eecbc2e716780effa86ad8eea2fd3b8c",
+      "source_url": "https://files.rcsb.org/download/1ACW.pdb"
+    },
+    {
+      "id": "rcsb-1ad7",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "4e6635b3f4a6055f15b991e3efa404bd388dd073c868045f3e8e5754b3d0fff1",
+      "source_url": "https://files.rcsb.org/download/1AD7.pdb"
+    },
+    {
+      "id": "rcsb-1adx",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "fdebda2c956497d2d1dd7758a6e801031ce7d2acfa6f778a54c6c183368b4fe6",
+      "source_url": "https://files.rcsb.org/download/1ADX.pdb"
+    },
+    {
+      "id": "rcsb-1afp",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "97e76944e82e9d03bcb0a82033f3a27bf4c416af148d7ba969c42924b6de1a0c",
+      "source_url": "https://files.rcsb.org/download/1AFP.pdb"
+    },
+    {
+      "id": "rcsb-1aft",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "5b424c2abd0a0f32a46de2c4c34c3ae0a56b47197cdb7a394dcac3fe6fdb48eb",
+      "source_url": "https://files.rcsb.org/download/1AFT.pdb"
+    },
+    {
+      "id": "rcsb-1afx",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "862311adfc956e2af5b78649d34ba039488fa090f516b11c2052288bf0b18d66",
+      "source_url": "https://files.rcsb.org/download/1AFX.pdb"
+    },
+    {
+      "id": "rcsb-1ag7",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "892ea54fb61a862f6aed8b267cd598e83c4137edbd0a60ffa0ccb52f1c5d84dc",
+      "source_url": "https://files.rcsb.org/download/1AG7.pdb"
+    },
+    {
+      "id": "rcsb-1agg",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "d9466f0ed464fc4fd59fe529e985d6f9d1b638e881ae114acc8d2de3e69789cc",
+      "source_url": "https://files.rcsb.org/download/1AGG.pdb"
+    },
+    {
+      "id": "rcsb-1agl",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "f33418067767c8b686592f12935c11aecfc3243b705688d67abc77ba577efec0",
+      "source_url": "https://files.rcsb.org/download/1AGL.pdb"
+    },
+    {
+      "id": "rcsb-1agt",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "d8493dedbcc41098ef03c99fd5326bffe9e3342e48fcbd8572adfae15a6ac479",
+      "source_url": "https://files.rcsb.org/download/1AGT.pdb"
+    },
+    {
+      "id": "rcsb-1ahl",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "20d4e3fe9787fc20cfd99df6d539d0db3d9ef5928b8039a5768f921a23028c53",
+      "source_url": "https://files.rcsb.org/download/1AHL.pdb"
+    },
+    {
+      "id": "rcsb-1aie",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "1730b7364b107ad75e14e03d9b1d30df1d30a4e2f2dedf4b832109c69549c056",
+      "source_url": "https://files.rcsb.org/download/1AIE.pdb"
+    },
+    {
+      "id": "rcsb-1aj1",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "85ef30d2ad7f976eb6a71952db42595a6a076e6366de4ad3690dd8afeceb5623",
+      "source_url": "https://files.rcsb.org/download/1AJ1.pdb"
+    },
+    {
+      "id": "rcsb-1ajf",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "bf923a0a78f13ef4680300a6ec04d750f273df3145adde510a1778852a0e220c",
+      "source_url": "https://files.rcsb.org/download/1AJF.pdb"
+    },
+    {
+      "id": "rcsb-1ajj",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "6a4ab9f7d301d1690ce0cb35e86b75babed07a69e47ca38434b8207b1b3789ed",
+      "source_url": "https://files.rcsb.org/download/1AJJ.pdb"
+    },
+    {
+      "id": "rcsb-1akg",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "49784617ac848f585c2115774e16074cf01272d4140eeb75256dcfa54542cda3",
+      "source_url": "https://files.rcsb.org/download/1AKG.pdb"
+    },
+    {
+      "id": "rcsb-1al1",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "5612328cd9b72726ba68c79dcc5f4cd74283c12abfb02ef3c130317df355a0a9",
+      "source_url": "https://files.rcsb.org/download/1AL1.pdb"
+    },
+    {
+      "id": "rcsb-1ale",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "97e950344f8db2d2b29c05319f990d83852ac9a98b1a87116c37e566dbafdb62",
+      "source_url": "https://files.rcsb.org/download/1ALE.pdb"
+    },
+    {
+      "id": "rcsb-1alf",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "9c8660bd955dd53130352b71c08e58efca255ff0500602bf2d139cc4de9b4db5",
+      "source_url": "https://files.rcsb.org/download/1ALF.pdb"
+    },
+    {
+      "id": "rcsb-1alg",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "39b704fd7ace8e99f71f8e786b9a386694b76887cdb6c429dccb50e921e2de08",
+      "source_url": "https://files.rcsb.org/download/1ALG.pdb"
+    },
+    {
+      "id": "rcsb-1am0",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "f36e6ef7b06473fc8bfad63c093ae3a42ec7790495a6727d6e2035f1a246baea",
+      "source_url": "https://files.rcsb.org/download/1AM0.pdb"
+    },
+    {
+      "id": "rcsb-1amb",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "fe5ab53350700fb4b20296a4e03b2b6c0fdc93795baf361610fdbb3da24f1b88",
+      "source_url": "https://files.rcsb.org/download/1AMB.pdb"
+    },
+    {
+      "id": "rcsb-1amc",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "9b2f1896ba6a422473a8c2f3e96eb3de0b43496f26df4fd22bd2fc2f9600efc4",
+      "source_url": "https://files.rcsb.org/download/1AMC.pdb"
+    },
+    {
+      "id": "rcsb-1aml",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "1970ec187b80a6490489398a6fa573622f7bc64abaeecb261aabc2472dd98877",
+      "source_url": "https://files.rcsb.org/download/1AML.pdb"
+    },
+    {
+      "id": "rcsb-1anp",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "2878466d416e8d2a1c36783138018d3af358d8d52351cbdc2b7f26b2b6652a8a",
+      "source_url": "https://files.rcsb.org/download/1ANP.pdb"
+    },
+    {
+      "id": "rcsb-1anr",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "7add2acea65b8417ffc932f7a9c6e20ccf95acae2e511b15ec116873174a8e7a",
+      "source_url": "https://files.rcsb.org/download/1ANR.pdb"
+    },
+    {
+      "id": "rcsb-1ans",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "b542fa465b5c2369a92bfb24ca986f34eadccf194bf0c85de86fedbf4fb6c754",
+      "source_url": "https://files.rcsb.org/download/1ANS.pdb"
+    },
+    {
+      "id": "rcsb-1aoo",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "0223e7f185ae47fc7b06ae67c77e8f5a5769f3f27a3ae88f6bd3ad4e838f2d50",
+      "source_url": "https://files.rcsb.org/download/1AOO.pdb"
+    },
+    {
+      "id": "rcsb-1apf",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "7e873f127b1b74aee1276d3b8d0f72d81cf1ee81b84b3ddb633aa56087a2f78c",
+      "source_url": "https://files.rcsb.org/download/1APF.pdb"
+    },
+    {
+      "id": "rcsb-1apo",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "0bddcefe0480869dff7276aa3d27cf17b2ae741415ce0db60838ca61e2f496c2",
+      "source_url": "https://files.rcsb.org/download/1APO.pdb"
+    },
+    {
+      "id": "rcsb-1apq",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "44b08d97bfc207bbc97424d0227e2ca9ae528d5fe5fa7ef26a63f8d964d1ed27",
+      "source_url": "https://files.rcsb.org/download/1APQ.pdb"
+    },
+    {
+      "id": "rcsb-1aqg",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "3a746ad44991d5dd6b59347e8b02a528d51a8b0ce63dbae44ca73cf86057822e",
+      "source_url": "https://files.rcsb.org/download/1AQG.pdb"
+    },
+    {
+      "id": "rcsb-1aqo",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "edb1f6f4200bc1e0f18a8b3481addd2d4036b2d72d3973e63076c95b80049d7f",
+      "source_url": "https://files.rcsb.org/download/1AQO.pdb"
+    },
+    {
+      "id": "rcsb-1aqq",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "e50d57362713dbe5cdc82c5530fa7b649bc986b3842605dc28d12876683a8e5e",
+      "source_url": "https://files.rcsb.org/download/1AQQ.pdb"
+    },
+    {
+      "id": "rcsb-1aqr",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "9a95b046a79efbb698e9925b7da64ca897be11422d3d8a8e6abc6c3bedf364e5",
+      "source_url": "https://files.rcsb.org/download/1AQR.pdb"
+    },
+    {
+      "id": "rcsb-1aqs",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "6a3857bd004e7d9a51add95ff4d84adc2341aa9b6a5bf719f6b20b359b8d8f83",
+      "source_url": "https://files.rcsb.org/download/1AQS.pdb"
+    },
+    {
+      "id": "rcsb-1ard",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "d1a5e8896b14af869145872ee4f02912968cb32b8b49375e9cb074eafcccfd37",
+      "source_url": "https://files.rcsb.org/download/1ARD.pdb"
+    },
+    {
+      "id": "rcsb-1are",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "dc7de697e2028fcc82dbdb95894dc1dbc96a70ebd225237159d1500c6fc0c59c",
+      "source_url": "https://files.rcsb.org/download/1ARE.pdb"
+    },
+    {
+      "id": "rcsb-1arf",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "d69ab29309941e3503c431f831f883017df82f61e696aca50bca3067dd60b9e2",
+      "source_url": "https://files.rcsb.org/download/1ARF.pdb"
+    },
+    {
+      "id": "rcsb-1ark",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "8e8d795bcc14669f11d1679e4b70171fede9eb4abca90f181ccb1e820bfe8c4e",
+      "source_url": "https://files.rcsb.org/download/1ARK.pdb"
+    },
+    {
+      "id": "rcsb-1as5",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "13682f51b1ee20058a2dc9c3858d9fb2df7c890ac5aa3eca2d80d2ed5376cc4d",
+      "source_url": "https://files.rcsb.org/download/1AS5.pdb"
+    },
+    {
+      "id": "rcsb-1at4",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "e5f3a81963538ecc2261c89bb9c6b1fa69bb2510513251f44f6946ed56ffbcfc",
+      "source_url": "https://files.rcsb.org/download/1AT4.pdb"
+    },
+    {
+      "id": "rcsb-1ato",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "1651b927ea01aa3addfec065f7f61695d520cb6f22cb5951601e16cce7bf1faf",
+      "source_url": "https://files.rcsb.org/download/1ATO.pdb"
+    },
+    {
+      "id": "rcsb-1atv",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "35c83f3777b1f18bfd8950b1044eeb0fb2801376df6e6dfd57157dd7de9426c4",
+      "source_url": "https://files.rcsb.org/download/1ATV.pdb"
+    },
+    {
+      "id": "rcsb-1atw",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "4dc627301e2e28d22facc1d843103991d913a95f5971e51dba76a3e9ad0ab6c2",
+      "source_url": "https://files.rcsb.org/download/1ATW.pdb"
+    },
+    {
+      "id": "rcsb-1atx",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "edf6b58098465454b0d80b5bc9cb65fe1210b94eab0e452c6f938ff003386abd",
+      "source_url": "https://files.rcsb.org/download/1ATX.pdb"
+    },
+    {
+      "id": "rcsb-1aw4",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "f01f771d5c2614231d449bb4f13c18779f4b1e52d35ce9ab7875ab2ece282eb1",
+      "source_url": "https://files.rcsb.org/download/1AW4.pdb"
+    },
+    {
+      "id": "rcsb-1aw6",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "7ef2cfa1875c24547f50818d79a679b2c3aaa0ecf0a2c7cf0c0abb54efcc6598",
+      "source_url": "https://files.rcsb.org/download/1AW6.pdb"
+    },
+    {
+      "id": "rcsb-1awy",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "44ca398fe809418934889bfda8cbcac4a0b7159cfd30d3dc9844b4aaeb7e352a",
+      "source_url": "https://files.rcsb.org/download/1AWY.pdb"
+    },
+    {
+      "id": "rcsb-1axh",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "8c54df490fd4b715c2fe5eb83ab913ae57216eab58943a00526ff5af7eb3d482",
+      "source_url": "https://files.rcsb.org/download/1AXH.pdb"
+    },
+    {
+      "id": "rcsb-1ayj",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "57f8af654322e93ab98bef33da4fb9f2514ee98b2c8f4f1a5f8411f4cdd3c4d4",
+      "source_url": "https://files.rcsb.org/download/1AYJ.pdb"
+    },
+    {
+      "id": "rcsb-1az6",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "5c5a1c1b54c0b220f1b928ffb6bc076469c8387f0740c6f83d3d4e6b69cf7522",
+      "source_url": "https://files.rcsb.org/download/1AZ6.pdb"
+    },
+    {
+      "id": "rcsb-1azh",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "463af0d2a018343fbd5a9de06f377afa463a7d278115de260f4009bdd37e38cd",
+      "source_url": "https://files.rcsb.org/download/1AZH.pdb"
+    },
+    {
+      "id": "rcsb-1azj",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "bce54b31ca78994c9abd05f115ad62ca24e3ce1493d9a4a7150cceda7f41a938",
+      "source_url": "https://files.rcsb.org/download/1AZJ.pdb"
+    },
+    {
+      "id": "rcsb-1azk",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "6749074da8314dfe09c3d0c576f7de69b535075b88cc93aa2f029864f46c9261",
+      "source_url": "https://files.rcsb.org/download/1AZK.pdb"
+    },
+    {
+      "id": "rcsb-1b03",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "c1f14473b9d18b2d5724968bcaa77cae6fb88d4a1d64dbe889482665674a4cc8",
+      "source_url": "https://files.rcsb.org/download/1B03.pdb"
+    },
+    {
+      "id": "rcsb-1b0q",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "4ebc2251db42cd967b4407ae44038f83503690b8a912d58501fe4f7706287c35",
+      "source_url": "https://files.rcsb.org/download/1B0Q.pdb"
+    },
+    {
+      "id": "rcsb-1b13",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "d1a36fb00cd3632a3595416765eccf9c288d2eb9af619b2050910b32727224b3",
+      "source_url": "https://files.rcsb.org/download/1B13.pdb"
+    },
+    {
+      "id": "rcsb-1b1v",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "2b4b583de83687500644b2a47c332bcacd4419b1b231b82e98b2e465f1b0425c",
+      "source_url": "https://files.rcsb.org/download/1B1V.pdb"
+    },
+    {
+      "id": "rcsb-1b2j",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "2c2b8895f81bb283af8d7c586f6d385c94ae681e385c323a80aede0992c01526",
+      "source_url": "https://files.rcsb.org/download/1B2J.pdb"
+    },
+    {
+      "id": "rcsb-1b36",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "be847ecafc298b921475e1d94d06ecda27fbdb6f0a5971b20ab24556c62bb629",
+      "source_url": "https://files.rcsb.org/download/1B36.pdb"
+    },
+    {
+      "id": "rcsb-1b45",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "4f5884303a0bf6928f5d487c8fb5d167358548b49a51960ef3fc4ff1e6360ac8",
+      "source_url": "https://files.rcsb.org/download/1B45.pdb"
+    },
+    {
+      "id": "rcsb-1b4g",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "c1f891dadb3a47570b69366b71544a7448e61a678e7ecfb92216acb67a8874f7",
+      "source_url": "https://files.rcsb.org/download/1B4G.pdb"
+    },
+    {
+      "id": "rcsb-1b4i",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "de1b6b3f48ebc183423563bbc7242a317f5df73a9cc515b0591694f53d764e82",
+      "source_url": "https://files.rcsb.org/download/1B4I.pdb"
+    },
+    {
+      "id": "rcsb-1b4y",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "ca7e2ee7b6a10e4a8930230b96ce85df7659535134cf1f0b12cf52dc1944ed0d",
+      "source_url": "https://files.rcsb.org/download/1B4Y.pdb"
+    },
+    {
+      "id": "rcsb-1b5n",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "6035065987def00b050801e8601a6bc7f92e64b076dd9409cc543ec89a671551",
+      "source_url": "https://files.rcsb.org/download/1B5N.pdb"
+    },
+    {
+      "id": "rcsb-1b8w",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "15b79334faafaa19456a5d9098ca2153f3037c05803d628437cfab317fb6a53a",
+      "source_url": "https://files.rcsb.org/download/1B8W.pdb"
+    },
+    {
+      "id": "rcsb-1b9g",
+      "kind": "valid_public",
+      "retrieved_at": "2026-07-28",
+      "source_license": "CC0-1.0",
+      "source_sha256": "353a95ee204fc0a291322e96fcdd44ef1fa6385d486c2285d3d3438fde2426ef",
+      "source_url": "https://files.rcsb.org/download/1B9G.pdb"
+    }
+  ],
+  "generator": {
+    "constraints": "HBonds",
+    "forcefields": [
+      "amber14-all.xml",
+      "amber14/tip3pfb.xml"
+    ],
+    "keep_crystallographic_water": true,
+    "nonbonded_method": "NoCutoff",
+    "openmm_version": "8.5.1",
+    "pdbfixer_version": "1.12.0",
+    "ph": 7.0,
+    "preparation_platform": "Reference",
+    "random_seed_policy": "low 31 bits of the first SHA-256(entry id) word",
+    "remove_other_heterogens": true,
+    "rigid_water": true
+  },
+  "name": "rcsb-pdbfixer-independent-100-v0",
+  "schema_version": "constraintguard-public-corpus-v0",
+  "selection": {
+    "build_failures_before_completion": [
+      {
+        "error_type": "ValueError",
+        "message": "No template found for residue 0 (DI).  The set of atoms is similar to DG5, but is missing 12 H atoms and 1 N atom.  Is the chain terminated in a way that is unsupported by the force field?  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template",
+        "pdb_id": "159D"
+      },
+      {
+        "error_type": "ValueError",
+        "message": "No template found for residue 30 (ARG).  The set of heavy atoms matches CARG, but the residue has 2 H atoms too many.  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template",
+        "pdb_id": "1AJU"
+      },
+      {
+        "error_type": "ValueError",
+        "message": "No template found for residue 30 (ARG).  The set of heavy atoms matches CARG, but the residue has 2 H atoms too many.  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template",
+        "pdb_id": "1AKX"
+      },
+      {
+        "error_type": "ValueError",
+        "message": "No template found for residue 29 (ARG).  The set of heavy atoms matches CARG, but the residue has 2 H atoms too many.  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template",
+        "pdb_id": "1ARJ"
+      },
+      {
+        "error_type": "ValueError",
+        "message": "No template found for residue 7 (CYS).  The atoms and bonds in the residue match CYX, but the set of externally bonded atoms has 1 S atom too many.  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template",
+        "pdb_id": "1AV3"
+      },
+      {
+        "error_type": "ValueError",
+        "message": "No template found for residue 0 (ARG).  The set of heavy atoms matches CARG, but the residue has 2 H atoms too many.  For more information, see https://github.com/openmm/openmm/wiki/Frequently-Asked-Questions#template",
+        "pdb_id": "1AY3"
+      }
+    ],
+    "candidate_source_revision": "5e658a4fb8d2b90d65ca8408c845cbf104ce7099",
+    "candidate_source_sha256": "e0164d06a2d30d7cc4fd3c9b5991becdc4eeb8d633ed9a5f6f86a2b23ec56157",
+    "candidate_source_url": "https://raw.githubusercontent.com/openmm/pdbfixer/5e658a4fb8d2b90d65ca8408c845cbf104ce7099/pdbfixer/tests/test_build_and_simulate.py",
+    "excluded_known_upstream_case": "1AO9",
+    "rcsb_license": "CC0-1.0",
+    "rcsb_license_url": "https://www.rcsb.org/pages/usage-policy",
+    "rule": "In upstream order, take the first 100 unique RCSB entries whose source hash verifies and whose single pinned preparation recipe completes."
+  }
+}

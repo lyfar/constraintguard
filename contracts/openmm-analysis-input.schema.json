@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://constraintguard.local/schemas/openmm-analysis-input-v0.json",
+  "title": "ConstraintGuard bounded OpenMM analysis input v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "graph", "analysis_context"],
+  "properties": {
+    "schema_version": {
+      "const": "constraintguard-openmm-analysis-input-v0"
+    },
+    "graph": {
+      "$ref": "https://constraintguard.local/schemas/constraint-graph-v0.json"
+    },
+    "analysis_context": {
+      "$ref": "https://constraintguard.local/schemas/openmm-analysis-context-v0.json"
+    }
+  }
+}

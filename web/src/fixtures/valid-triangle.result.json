@@ -1,0 +1,47 @@
+{
+  "schema_version": "constraintguard-diagnostic-v0",
+  "run_id": "demo-valid-triangle",
+  "created_at": "2026-07-28T00:00:00+08:00",
+  "source": {
+    "name": "valid-triangle",
+    "format": "fixture",
+    "sha256": "1ede518781f7855491916f09f1d57fbb2a83a866ee8764ac1ac7b94fcd3cc281",
+    "engine": "OpenMM",
+    "engine_version": "8.5.2"
+  },
+  "summary": {
+    "status": "pass",
+    "finding_count": 0,
+    "scan_ms": 0.2,
+    "coverage": {
+      "exact_complete_triangles_examined": 1,
+      "openmm_bounded_hinge_components_recognized": 0,
+      "openmm_hinge_numerical_screens_evaluated": 0,
+      "openmm_hinge_static_warnings": 0
+    }
+  },
+  "model": {
+    "atoms": [
+      {"id": 0, "element": "X", "label": "A", "position": [0.0, 0.0, 0.0]},
+      {"id": 1, "element": "X", "label": "B", "position": [1.0, 0.0, 0.0]},
+      {"id": 2, "element": "X", "label": "C", "position": [0.5, 0.8660254, 0.0]}
+    ],
+    "constraints": [
+      {"id": "c01", "atom_ids": [0, 1], "target_distance": 1.0, "unit": "nm"},
+      {"id": "c02", "atom_ids": [0, 2], "target_distance": 1.0, "unit": "nm"},
+      {"id": "c12", "atom_ids": [1, 2], "target_distance": 1.0, "unit": "nm"}
+    ]
+  },
+  "findings": [],
+  "provenance": {
+    "tool_version": "0.1.0",
+    "math_sources": [
+      "Lean Pool #271 DistanceGeometry.schoenberg",
+      "Lean Pool #271 Cayley-Menger triangle identity"
+    ],
+    "limitations": [
+      "The diagnostic does not certify a floating-point constraint solver.",
+      "The fixture contains no biological or clinical claim."
+    ]
+  }
+}

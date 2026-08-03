@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://constraintguard.local/schemas/openmm-analysis-context-v0.json",
+  "title": "ConstraintGuard bounded OpenMM analysis context v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "input_hashes",
+    "profile",
+    "coordinate_mapping",
+    "particles",
+    "positions",
+    "harmonic_angles",
+    "virtual_site_count",
+    "uses_periodic_boundary_conditions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "constraintguard-openmm-analysis-context-v0"
+    },
+    "input_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system_sha256", "pdb_sha256", "combined_sha256"],
+      "properties": {
+        "system_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "pdb_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "combined_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "openmm_version",
+        "serialized_openmm_version",
+        "platform",
+        "tolerance",
+        "inverse_matrix_element_cutoff"
+      ],
+      "properties": {
+        "openmm_version": {"const": "8.5.2"},
+        "serialized_openmm_version": {"const": "8.5.2"},
+        "platform": {"const": "Reference"},
+        "tolerance": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^0\\.[0-9]*[1-9][0-9]*$"
+        },
+        "inverse_matrix_element_cutoff": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$"
+        }
+      }
+    },
+    "coordinate_mapping": {
+      "enum": ["declared-particle-order", "unverified-particle-order"]
+    },
+    "particles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["atom_id", "mass_dalton"],
+        "properties": {
+          "atom_id": {"type": "integer", "minimum": 0},
+          "mass_dalton": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$"
+          }
+        }
+      }
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["atom_id", "position_nm"],
+        "properties": {
+          "atom_id": {"type": "integer", "minimum": 0},
+          "position_nm": {
+            "type": "array",
+            "prefixItems": [
+              {"type": "number"},
+              {"type": "number"},
+              {"type": "number"}
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      }
+    },
+    "harmonic_angles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["atom_ids", "angle_radians", "force_constant"],
+        "properties": {
+          "atom_ids": {
+            "type": "array",
+            "items": {"type": "integer", "minimum": 0},
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "angle_radians": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$"
+          },
+          "force_constant": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$"
+          }
+        }
+      }
+    },
+    "virtual_site_count": {"type": "integer", "minimum": 0},
+    "uses_periodic_boundary_conditions": {"type": "boolean"}
+  }
+}
