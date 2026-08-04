@@ -5,9 +5,9 @@ Run the SIF from shared storage on the compute node; do not ask every job to
 contact GHCR.
 
 ```sh
-apptainer pull constraintguard_v0.2.0.sif \
-  docker://ghcr.io/lyfar/constraintguard:v0.2.0
-chmod a-w constraintguard_v0.2.0.sif
+apptainer pull constraintguard_v0.2.1.sif \
+  docker://ghcr.io/lyfar/constraintguard:v0.2.1
+chmod a-w constraintguard_v0.2.1.sif
 ```
 
 For a repeatable run, resolve the release to a digest before conversion and
@@ -68,7 +68,7 @@ Submit with absolute, prevalidated paths:
 
 ```sh
 export INPUT_DIR=/shared/project/run-017/inputs
-export CG_SIF=/shared/containers/constraintguard_v0.2.0.sif
+export CG_SIF=/shared/containers/constraintguard_v0.2.1.sif
 sbatch --export=INPUT_DIR,CG_SIF constraintguard.sbatch
 ```
 

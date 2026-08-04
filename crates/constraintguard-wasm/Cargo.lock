@@ -22,7 +22,7 @@ checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
 name = "constraintguard-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "num-bigint",
  "num-rational",
@@ -34,7 +34,7 @@ dependencies = [
 
 [[package]]
 name = "constraintguard-wasm"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "constraintguard-core",
  "serde_json",

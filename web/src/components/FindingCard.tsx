@@ -99,7 +99,7 @@ export function FindingCard({
             </pre>
             <a
               className="inline-block text-[12px] text-accent-ink underline decoration-accent/50 underline-offset-2"
-              href="https://github.com/lyfar/constraintguard/blob/v0.2.0/docs/cli.md"
+              href="https://github.com/lyfar/constraintguard/blob/v0.2.1/docs/cli.md"
             >
               CLI instructions and exit codes
             </a>
