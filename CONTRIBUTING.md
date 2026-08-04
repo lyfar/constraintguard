@@ -32,7 +32,7 @@ ownership, fixture, contract, and parity seams.
 mise install
 uv sync
 bun install --cwd web --frozen-lockfile --ignore-scripts
-(cd web && bunx playwright install chromium)
+(cd web && bun x playwright install chromium)
 mise run ci
 ```
 

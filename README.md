@@ -81,7 +81,7 @@ For a source checkout, install the pinned toolchains:
 mise install
 uv sync
 bun install --cwd web --frozen-lockfile --ignore-scripts
-(cd web && bunx playwright install chromium)
+(cd web && bun x playwright install chromium)
 ```
 
 Run all local gates:

@@ -32,7 +32,7 @@ jobs:
       - run: rustup target add wasm32-unknown-unknown
       - run: uv sync --frozen
       - run: bun install --cwd web --frozen-lockfile --ignore-scripts
-      - run: bunx playwright install --with-deps chromium
+      - run: bun x playwright install --with-deps chromium
         working-directory: web
       - run: mise run ci-web
       - name: Retain browser evidence
