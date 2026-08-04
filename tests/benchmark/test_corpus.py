@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 
 from constraintguard.adapters.openmm import parse_openmm_system_with_pdb
@@ -81,14 +82,31 @@ def test_offline_raw_smoke_graphs_validate_without_openmm_or_network() -> None:
 
 
 def test_evidence_environment_binds_receipt_to_source_and_binary(tmp_path: Path) -> None:
+    repository = tmp_path / "repository"
+    repository.mkdir()
+    subprocess.run(["git", "init", "--quiet"], cwd=repository, check=True)
+    subprocess.run(
+        ["git", "config", "user.email", "test@example.invalid"], cwd=repository, check=True
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "ConstraintGuard test"], cwd=repository, check=True
+    )
+    tracked = repository / "tracked.txt"
+    tracked.write_text("clean\n")
+    subprocess.run(["git", "add", "tracked.txt"], cwd=repository, check=True)
+    subprocess.run(["git", "commit", "--quiet", "-m", "fixture"], cwd=repository, check=True)
+
     binary = tmp_path / "analyzer"
     binary.write_bytes(b"native-test-binary")
 
-    environment = _evidence_environment(ROOT, binary)
+    clean_environment = _evidence_environment(repository, binary)
+    tracked.write_text("dirty\n")
+    dirty_environment = _evidence_environment(repository, binary)
 
-    assert len(environment["repository_revision"]) == 40
-    assert environment["repository_dirty"] is True
-    assert environment["native_analyzer_sha256"] == (
+    assert len(clean_environment["repository_revision"]) == 40
+    assert clean_environment["repository_dirty"] is False
+    assert dirty_environment["repository_dirty"] is True
+    assert clean_environment["native_analyzer_sha256"] == (
         "0d1acd0569523708ec00734efe46b0ca103bb1bebe4ecb964e0fe4118aefeb90"
     )
 
