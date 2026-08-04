@@ -12,7 +12,7 @@ from constraintguard.cli import main
 from constraintguard.preflight import _tool_version
 
 ROOT = Path(__file__).resolve().parents[1]
-CURRENT_VERSION = "0.2.2"
+CURRENT_VERSION = "0.2.3"
 
 
 def _matched_version(path: Path, pattern: str) -> str:
@@ -77,9 +77,11 @@ def test_current_release_note_names_public_contract_versions() -> None:
     required_sections = {
         "## Supported predicates and inputs",
         "## Contract versions",
+        "## OCI security gate",
         "## Tested tools and platforms",
         "## Revision-bound evidence",
         "## Known gaps",
+        "## Release completion",
     }
     missing_sections = sorted(
         section for section in required_sections if section not in release_note

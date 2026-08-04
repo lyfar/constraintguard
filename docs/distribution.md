@@ -18,7 +18,7 @@ matters:
 ```sh
 git clone https://github.com/lyfar/constraintguard.git
 cd constraintguard
-git checkout v0.2.2
+git checkout v0.2.3
 mise install
 uv sync --frozen
 bun install --cwd web --frozen-lockfile --ignore-scripts
@@ -41,7 +41,7 @@ Cargo to refresh `target/release/constraintguard-cli`.
 
 Each release tag matching `vMAJOR.MINOR.PATCH` (with an optional prerelease)
 publishes a Linux `amd64` and `arm64` image under the exact release tag, such
-as `v0.2.2`, and a `sha-<full-commit>` tag. For an annotated Git tag, the SHA
+as `v0.2.3`, and a `sha-<full-commit>` tag. For an annotated Git tag, the SHA
 alias and OCI revision use the tag's peeled commit, not the tag-object SHA.
 ConstraintGuard does not publish `latest` or moving minor aliases during the
 alpha line. Record the image digest when repeatability matters.
@@ -51,9 +51,11 @@ gates pass. The release job then pushes one untagged multi-architecture index
 by digest, confirms that its only runtime platforms are `linux/amd64` and
 `linux/arm64`, and resolves the two child manifest digests from that index. The
 hardened OCI smoke pulls and runs each exact child digest on its named platform,
-avoiding a shared-index reference collision in Docker's local image store. Only
-the parent index whose two bound children passed is copied to the release and
-commit tags; a failed candidate never receives either final tag.
+avoiding a shared-index reference collision in Docker's local image store. The
+release lane then scans each child for `HIGH` and `CRITICAL` OS and library
+vulnerabilities, including unfixed findings. Only the parent whose children
+passed both smoke and security gates is copied to the release and commit tags;
+a failed candidate never receives either final tag.
 
 Those final tags are **workflow-treated as immutable**, not protected by a
 GHCR registry immutability policy. A repository-wide queued release lock and
@@ -71,8 +73,8 @@ before announcing the first image; later releases keep that visibility. Public
 GHCR images can then be pulled anonymously.
 
 ```sh
-docker pull ghcr.io/lyfar/constraintguard:v0.2.2
-docker image inspect ghcr.io/lyfar/constraintguard:v0.2.2 \
+docker pull ghcr.io/lyfar/constraintguard:v0.2.3
+docker image inspect ghcr.io/lyfar/constraintguard:v0.2.3 \
   --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}'
 ```
 
@@ -105,7 +107,7 @@ docker run --rm \
   --security-opt no-new-privileges \
   --mount "type=bind,src=$PWD/inputs,dst=/input,readonly" \
   --mount "type=bind,src=$PWD/constraintguard-output,dst=/output" \
-  ghcr.io/lyfar/constraintguard:v0.2.2 \
+  ghcr.io/lyfar/constraintguard:v0.2.3 \
   check openmm /input/system.xml \
     --pdb /input/positions.pdb \
     --engine-version 8.5.2 \

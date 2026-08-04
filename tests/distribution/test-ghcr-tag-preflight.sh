@@ -18,16 +18,16 @@ if [[ ${1:-} == buildx ]]; then
       exit 1
       ;;
     wrong-ref-not-found)
-      echo "ERROR: ghcr.io/lyfar/other-package:v0.2.2: not found" >&2
+      echo "ERROR: ghcr.io/lyfar/other-package:v0.2.3: not found" >&2
       exit 1
       ;;
     conflict)
-      printf '%s\n' 'Name: ghcr.io/lyfar/constraintguard:v0.2.2'
+      printf '%s\n' 'Name: ghcr.io/lyfar/constraintguard:v0.2.3'
       exit 0
       ;;
     second-conflict)
       case "$ref" in
-        *:v0.2.2)
+        *:v0.2.3)
           echo "ERROR: $ref: not found" >&2
           exit 1
           ;;
@@ -68,7 +68,7 @@ run_preflight() {
     DOCKER_BIN="$0" \
     "$preflight" \
     ghcr.io/lyfar/constraintguard \
-    v0.2.2 \
+    v0.2.3 \
     sha-deadbeef
 }
 

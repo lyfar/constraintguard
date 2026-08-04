@@ -72,19 +72,19 @@ export function SourceLoader({
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
             <a
               className="text-accent-ink underline decoration-accent/50 underline-offset-2"
-              href="https://github.com/lyfar/constraintguard/blob/v0.2.2/docs/openmm-five-minutes.md"
+              href="https://github.com/lyfar/constraintguard/blob/v0.2.3/docs/openmm-five-minutes.md"
             >
               OpenMM in five minutes
             </a>
             <a
               className="text-ink-muted underline decoration-border-strong underline-offset-2"
-              href="https://raw.githubusercontent.com/lyfar/constraintguard/v0.2.2/fixtures/openmm/issue-3603.system.xml"
+              href="https://raw.githubusercontent.com/lyfar/constraintguard/v0.2.3/fixtures/openmm/issue-3603.system.xml"
             >
               Example System XML
             </a>
             <a
               className="text-ink-muted underline decoration-border-strong underline-offset-2"
-              href="https://raw.githubusercontent.com/lyfar/constraintguard/v0.2.2/fixtures/openmm/issue-3603.pdb"
+              href="https://raw.githubusercontent.com/lyfar/constraintguard/v0.2.3/fixtures/openmm/issue-3603.pdb"
             >
               Matching example PDB
             </a>
