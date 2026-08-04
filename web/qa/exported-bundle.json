@@ -1,6 +1,6 @@
 {
   "schema_version": "constraintguard-repro-v0",
-  "generated_at": "2026-08-04T05:15:12.368Z",
+  "generated_at": "2026-08-04T05:20:09.764Z",
   "tool": {
     "name": "ConstraintGuard viewer",
     "ui_version": "0.2.0"
@@ -85,8 +85,8 @@
   },
   "diagnostic_result": {
     "schema_version": "constraintguard-diagnostic-v0",
-    "run_id": "browser-a029a98b-17a2-46f6-a641-f9464ac9ef60",
-    "created_at": "2026-08-04T05:15:12.261Z",
+    "run_id": "browser-ac049763-1d1f-496a-94f2-f97cda7ac331",
+    "created_at": "2026-08-04T05:20:09.674Z",
     "source": {
       "name": "impossible-triangle",
       "format": "fixture",
