@@ -22,7 +22,7 @@ git checkout v0.2.0
 mise install
 uv sync --frozen
 bun install --cwd web --frozen-lockfile --ignore-scripts
-(cd web && bunx playwright install chromium)
+(cd web && bun x playwright install chromium)
 mise run ci
 ```
 
