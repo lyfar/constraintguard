@@ -1,9 +1,9 @@
 {
   "schema_version": "constraintguard-repro-v0",
-  "generated_at": "2026-08-04T05:20:09.764Z",
+  "generated_at": "2026-08-04T05:49:16.307Z",
   "tool": {
     "name": "ConstraintGuard viewer",
-    "ui_version": "0.2.0"
+    "ui_version": "0.2.1"
   },
   "checker": {
     "source": "wasm",
@@ -85,8 +85,8 @@
   },
   "diagnostic_result": {
     "schema_version": "constraintguard-diagnostic-v0",
-    "run_id": "browser-ac049763-1d1f-496a-94f2-f97cda7ac331",
-    "created_at": "2026-08-04T05:20:09.674Z",
+    "run_id": "browser-0f993a7c-b1d1-4b2a-9b62-a7e277e61d51",
+    "created_at": "2026-08-04T05:49:16.225Z",
     "source": {
       "name": "impossible-triangle",
       "format": "fixture",
@@ -211,7 +211,7 @@
       }
     ],
     "provenance": {
-      "tool_version": "0.2.0",
+      "tool_version": "0.2.1",
       "math_sources": [
         "Lean Pool #271 DistanceGeometry.schoenberg",
         "Lean Pool #271 cayleyMenger_det_triangle",

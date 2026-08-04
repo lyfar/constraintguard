@@ -1,57 +1,97 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ ${1:-} == api ]]; then
-  case "${FAKE_GH_MODE:-}" in
+if [[ ${1:-} == buildx ]]; then
+  ref=${4:-missing-ref}
+  case "${FAKE_DOCKER_MODE:-}" in
     absent)
-      printf '%s\n' '[[]]'
+      echo "ERROR: $ref: not found" >&2
+      exit 1
+      ;;
+    manifest-unknown)
+      echo "ERROR: manifest unknown: manifest unknown" >&2
+      exit 1
+      ;;
+    registry-404)
+      tag=${ref##*:}
+      echo "ERROR: unexpected status from HEAD request to https://example.invalid/v2/app/manifests/$tag: 404 Not Found" >&2
+      exit 1
+      ;;
+    wrong-ref-not-found)
+      echo "ERROR: ghcr.io/lyfar/other-package:v0.2.1: not found" >&2
+      exit 1
       ;;
     conflict)
-      case "$*" in
-        *"/versions?"*)
-          printf '%s\n' '[[{"metadata":{"container":{"tags":["v0.2.0"]}}}]]'
+      printf '%s\n' 'Name: ghcr.io/lyfar/constraintguard:v0.2.1'
+      exit 0
+      ;;
+    second-conflict)
+      case "$ref" in
+        *:v0.2.1)
+          echo "ERROR: $ref: not found" >&2
+          exit 1
           ;;
         *)
-          printf '%s\n' '[[{"name":"constraintguard"}]]'
+          printf '%s\n' "Name: $ref"
+          exit 0
           ;;
       esac
       ;;
-    api-error)
-      echo "simulated GitHub API failure" >&2
+    auth-error)
+      echo "ERROR: unauthorized: authentication required" >&2
       exit 1
       ;;
-    schema-error)
-      printf '%s\n' '{}'
+    network-error)
+      echo "ERROR: failed to do request: dial tcp: network is unreachable" >&2
+      exit 1
+      ;;
+    ambiguous-not-found)
+      echo "ERROR: credential helper not found" >&2
+      exit 1
+      ;;
+    unrelated-404)
+      echo "ERROR: unexpected status from HEAD request to https://proxy.invalid/login: 404 Not Found" >&2
+      exit 1
       ;;
     *)
-      echo "unknown fake mode" >&2
+      echo "unknown fake Docker mode" >&2
       exit 2
       ;;
   esac
-  exit 0
 fi
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 preflight="$repo_root/scripts/assert-ghcr-tags-absent.sh"
 
 run_preflight() {
-  FAKE_GH_MODE=$1 \
-    GH_BIN="$0" \
-    GH_TOKEN=fake-token \
-    "$preflight" lyfar User constraintguard v0.2.0 sha-deadbeef
+  FAKE_DOCKER_MODE=$1 \
+    DOCKER_BIN="$0" \
+    "$preflight" \
+    ghcr.io/lyfar/constraintguard \
+    v0.2.1 \
+    sha-deadbeef
 }
 
 run_preflight absent >/dev/null
 
-for mode in conflict api-error schema-error; do
+for mode in \
+  manifest-unknown \
+  registry-404 \
+  wrong-ref-not-found \
+  conflict \
+  second-conflict \
+  auth-error \
+  network-error \
+  ambiguous-not-found \
+  unrelated-404; do
   set +e
   run_preflight "$mode" >/dev/null 2>&1
   status=$?
   set -e
   if [[ $status -eq 0 ]]; then
-    echo "GHCR preflight test failed: $mode unexpectedly passed" >&2
+    echo "OCI registry preflight test failed: $mode unexpectedly passed" >&2
     exit 1
   fi
 done
 
-echo "GHCR tag preflight tests passed: absent, conflict, API error, schema error"
+echo "OCI tag preflight tests passed: missing signatures, existing tags, auth, network, ambiguous errors"

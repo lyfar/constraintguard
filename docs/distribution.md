@@ -18,7 +18,7 @@ matters:
 ```sh
 git clone https://github.com/lyfar/constraintguard.git
 cd constraintguard
-git checkout v0.2.0
+git checkout v0.2.1
 mise install
 uv sync --frozen
 bun install --cwd web --frozen-lockfile --ignore-scripts
@@ -41,7 +41,7 @@ Cargo to refresh `target/release/constraintguard-cli`.
 
 Each release tag matching `vMAJOR.MINOR.PATCH` (with an optional prerelease)
 publishes a Linux `amd64` and `arm64` image under the exact release tag, such
-as `v0.2.0`, and a `sha-<full-commit>` tag. For an annotated Git tag, the SHA
+as `v0.2.1`, and a `sha-<full-commit>` tag. For an annotated Git tag, the SHA
 alias and OCI revision use the tag's peeled commit, not the tag-object SHA.
 ConstraintGuard does not publish `latest` or moving minor aliases during the
 alpha line. Record the image digest when repeatability matters.
@@ -55,7 +55,7 @@ commit tags; a failed candidate never receives either final tag.
 
 Those final tags are **workflow-treated as immutable**, not protected by a
 GHCR registry immutability policy. A repository-wide queued release lock and
-fail-closed, fully paginated GitHub Packages checks refuse an existing tag
+fail-closed authenticated registry checks refuse an existing tag after login,
 before the build and again before alias creation. An administrator or another
 credential with package-write access remains an external race and can still
 mutate registry state. Alias creation is also not transactional: if only one
@@ -69,8 +69,8 @@ before announcing the first image; later releases keep that visibility. Public
 GHCR images can then be pulled anonymously.
 
 ```sh
-docker pull ghcr.io/lyfar/constraintguard:v0.2.0
-docker image inspect ghcr.io/lyfar/constraintguard:v0.2.0 \
+docker pull ghcr.io/lyfar/constraintguard:v0.2.1
+docker image inspect ghcr.io/lyfar/constraintguard:v0.2.1 \
   --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}'
 ```
 
@@ -103,7 +103,7 @@ docker run --rm \
   --security-opt no-new-privileges \
   --mount "type=bind,src=$PWD/inputs,dst=/input,readonly" \
   --mount "type=bind,src=$PWD/constraintguard-output,dst=/output" \
-  ghcr.io/lyfar/constraintguard:v0.2.0 \
+  ghcr.io/lyfar/constraintguard:v0.2.1 \
   check openmm /input/system.xml \
     --pdb /input/positions.pdb \
     --engine-version 8.5.2 \
