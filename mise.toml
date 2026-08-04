@@ -6,7 +6,7 @@ rust = "1.96.0"
 uv = "0.11.32"
 
 [tasks.check]
-description = "Run the complete lightweight integration gate"
+description = "Run the Rust, Python, schema, and native CLI gate"
 run = [
   "cargo fmt --all --check",
   "cargo clippy --workspace --all-targets --all-features -- -D warnings",
@@ -16,6 +16,18 @@ run = [
   "uv run pytest",
   "uv run python -m constraintguard.cli validate-fixtures",
 ]
+
+[tasks.ci-rust-python]
+description = "Run the Rust, Python, native CLI, and OCI CI gate"
+run = [
+  "mise run check",
+  "mise run distribution-tests",
+  "mise run oci-smoke",
+]
+
+[tasks.distribution-tests]
+description = "Test fail-closed GHCR tag preflight behavior"
+run = "tests/distribution/test-ghcr-tag-preflight.sh"
 
 [tasks.schemas]
 description = "Validate schemas and demo fixtures"
@@ -46,6 +58,14 @@ run = "bun --cwd web build"
 description = "Run the production browser WASM and no-egress smoke test"
 run = "bun --cwd web e2e -- tests/e2e/no-egress.spec.ts"
 
+[tasks.verify-web-artifacts]
+description = "Verify production WASM, headers, and third-party notices"
+run = "scripts/verify-web-artifacts.sh"
+
+[tasks.verify-wasm-production]
+description = "Require parity-tested WASM to reproduce exactly in the production build"
+run = "scripts/verify-wasm-production.sh"
+
 [tasks.frontend]
 description = "Run open checker static, unit, parity, and production-build gates"
 run = [
@@ -53,3 +73,21 @@ run = [
   "mise run web-check",
   "mise run web-build",
 ]
+
+[tasks.ci-web]
+description = "Run the complete WASM, frontend, production artifact, and browser CI gate"
+run = [
+  "mise run web-check",
+  "scripts/verify-wasm-production.sh --with-e2e",
+]
+
+[tasks.ci]
+description = "Run the complete Rust, Python, OCI, WASM, frontend, artifact, and browser gate"
+run = [
+  "mise run ci-rust-python",
+  "mise run ci-web",
+]
+
+[tasks.oci-smoke]
+description = "Build and smoke the official non-root OCI image"
+run = "scripts/smoke-oci.sh"

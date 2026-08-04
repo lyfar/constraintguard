@@ -35,19 +35,21 @@ export function ExportToolbar({
         size="sm"
         onClick={exportDiagnostic}
         disabled={!result}
-        title={result ? "Download the diagnostic result JSON" : "No diagnostic to export yet"}
+        title={
+          result ? "Diagnostic JSON: result and provenance only" : "No diagnostic to export yet"
+        }
       >
         <DownloadSimpleIcon weight="bold" className="size-4" aria-hidden />
-        Export diagnostic
+        Diagnostic JSON
       </Button>
       <Button
         variant="subtle"
         size="sm"
         onClick={exportBundle}
-        title="Download a reproducibility bundle (graph + result + provenance)"
+        title="Repro bundle: input graph, diagnostic result, and checker provenance"
       >
         <PackageIcon weight="bold" className="size-4" aria-hidden />
-        Export bundle
+        Repro bundle
       </Button>
     </div>
   );

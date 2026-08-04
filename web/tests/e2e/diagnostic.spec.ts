@@ -33,9 +33,24 @@ test.describe("ConstraintGuard alpha flow", () => {
       page.getByRole("heading", { name: "Preflight molecular constraints" }),
     ).toBeVisible();
     await expect(page.getByRole("button", { name: /^Valid triangle /i })).toBeVisible();
-    await expect(page.getByRole("button", { name: /OpenMM XML \+ PDB/i })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /OpenMM System XML \(\+ optional PDB\)/i }),
+    ).toBeVisible();
     await expect(page.getByRole("button", { name: /LAMMPS fixture/i })).toBeVisible();
     await expect(page.getByRole("button", { name: /Load graph JSON/i })).toBeVisible();
+    await expect(
+      page.getByText(
+        "Catch impossible three-atom constraint loops before you create an OpenMM Context.",
+      ),
+    ).toBeVisible();
+    await expect(page.getByText(/System XML is required; PDB is optional/i)).toBeVisible();
+    await page.getByText("What the two checks mean").click();
+    await expect(
+      page.getByText(
+        /A complete triangle has three atoms and all three pair distances constrained/i,
+      ),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /OpenMM in five minutes/i })).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/landing.png`, fullPage: true });
   });
 
@@ -55,10 +70,31 @@ test.describe("ConstraintGuard alpha flow", () => {
       page.getByRole("heading", { name: /impossible-triangle\.system\.xml/ }),
     ).toBeVisible();
     await expect(page.getByText("Impossible constrained triangle")).toBeVisible();
+    await expect(page.getByRole("columnheader", { name: "PDB identity" })).toBeVisible();
+    await expect(page.getByText(/PDB identity uses chain:residue:atom name/i)).toBeVisible();
+    await expect(page.getByText("atom 0 · A:IMP1:H1")).toBeVisible();
     await expect(page.getByText(/display-only line layout/)).toHaveCount(0);
     await page.waitForTimeout(200);
     expect(colorErrors).toEqual([]);
     await expect(page.getByText(/does not prove common topology/)).toBeVisible();
+  });
+
+  test("OpenMM issue 3603 exposes versioned provenance and the CLI hinge follow-up", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page
+      .getByLabel("Load OpenMM System XML and optional PDB files")
+      .setInputFiles([
+        `${OPENMM_FIXTURES}/issue-3603.system.xml`,
+        `${OPENMM_FIXTURES}/issue-3603.pdb`,
+      ]);
+    await expect(page.getByText("OpenMM CCMA hinge motif needs numerical review")).toBeVisible();
+    await expect(page.getByText(/OpenMM 8\.5\.2/)).toBeVisible();
+    await expect(page.getByText("Run the pinned numerical screen")).toBeVisible();
+    await expect(page.getByText(/browser found a supported four-particle/i)).toBeVisible();
+    await expect(page.getByText(/constraintguard check openmm SYSTEM\.xml/)).toBeVisible();
+    await expect(page.getByText(/did not establish instability/i)).toBeVisible();
   });
 
   test("OpenMM import rejects an ambiguous same-count PDB mapping", async ({ page }) => {
@@ -90,8 +126,8 @@ test.describe("ConstraintGuard alpha flow", () => {
     await page
       .getByLabel("Load bounded LAMMPS constraint fixture")
       .setInputFiles(`${LAMMPS_FIXTURES}/two-bond-real.constraint.json`);
-    await expect(page.getByText("No covered violation found").first()).toBeVisible();
-    await expect(page.getByText(/Examined 0 complete constraint triangles/)).toBeVisible();
+    await expect(page.getByText("No applicable checks").first()).toBeVisible();
+    await expect(page.getByText(/No implemented check applied to this input/)).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "two-bond-real.constraint.json" }),
     ).toBeVisible();
@@ -181,8 +217,8 @@ test.describe("ConstraintGuard alpha flow", () => {
     await page
       .getByLabel("Load constraint graph JSON file")
       .setInputFiles(`${ASSETS}/arbitrary-valid.graph.json`);
-    await expect(page.getByText("No covered violation found").first()).toBeVisible();
-    await expect(page.getByText(/Examined 0 complete constraint triangles/)).toBeVisible();
+    await expect(page.getByText("No applicable checks").first()).toBeVisible();
+    await expect(page.getByText(/No implemented check applied to this input/)).toBeVisible();
     await expect(page.getByText("Showing explicitly selected stored result")).toHaveCount(0);
     await page.screenshot({ path: `${SHOTS}/state-arbitrary-wasm.png`, fullPage: true });
   });
@@ -210,14 +246,18 @@ test.describe("ConstraintGuard alpha flow", () => {
       mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify(graph)),
     });
-    await expect(page.getByText("No covered violation found").first()).toBeVisible();
-    await expect(page.getByText(/Examined 0 complete constraint triangles/)).toBeVisible();
+    await expect(page.getByText("No applicable checks").first()).toBeVisible();
+    await expect(page.getByText(/No implemented check applied to this input/)).toBeVisible();
     await expect(page.getByText("Full model view paused")).toBeVisible();
     await expect(page.getByRole("button", { name: "Render full model" })).toBeVisible();
   });
 
   test("stored reference is used only after explicit selection", async ({ page }) => {
     await page.goto("/");
+    await expect(
+      page.getByRole("button", { name: "Stored result: Impossible triangle" }),
+    ).toBeHidden();
+    await page.getByText("Fixture reference data (advanced)").click();
     await page.getByRole("button", { name: "Stored result: Impossible triangle" }).click();
     await expect(page.getByText("Showing explicitly selected stored result")).toBeVisible();
     await expect(page.getByText("Impossible constrained triangle")).toBeVisible();
@@ -239,16 +279,19 @@ test.describe("ConstraintGuard alpha flow", () => {
     await expect(page.getByText("Impossible constrained triangle")).toBeVisible();
 
     const diagDownload = page.waitForEvent("download");
-    await page.getByRole("button", { name: "Export diagnostic" }).click();
+    await page.getByRole("button", { name: "Diagnostic JSON" }).click();
     const diag = await diagDownload;
     const diagPath = resolve(RECEIPTS, "exported-diagnostic.json");
     await diag.saveAs(diagPath);
     const diagJson = JSON.parse(readFileSync(diagPath, "utf8"));
     expect(diagJson.schema_version).toBe("constraintguard-diagnostic-v0");
     expect(diagJson.summary.status).toBe("fail");
+    expect(diagJson.run_id).toMatch(/^browser-/);
+    expect(diagJson.created_at).not.toBe("1970-01-01T00:00:00Z");
+    expect(Number.isNaN(Date.parse(diagJson.created_at))).toBe(false);
 
     const bundleDownload = page.waitForEvent("download");
-    await page.getByRole("button", { name: "Export bundle" }).click();
+    await page.getByRole("button", { name: "Repro bundle" }).click();
     const bundle = await bundleDownload;
     const bundlePath = resolve(RECEIPTS, "exported-bundle.json");
     await bundle.saveAs(bundlePath);

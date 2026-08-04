@@ -2,14 +2,16 @@ import json
 from pathlib import Path
 
 from constraintguard.adapters.openmm import parse_openmm_system_with_pdb
-from constraintguard.benchmark.manifest import load_manifest
+from constraintguard.benchmark.manifest import file_sha256, load_manifest
 from constraintguard.benchmark.mutations import controlled_triangle_cases
-from constraintguard.benchmark.runner import _triangle_count
+from constraintguard.benchmark.runner import _evidence_environment, _triangle_count
 from constraintguard.contracts import CONTRACTS, validate_trusted_instance
 
 ROOT = Path(__file__).parents[2]
 FIXTURES = ROOT / "fixtures"
 MANIFEST = FIXTURES / "corpus" / "public-openmm-v0.json"
+INCIDENTS = FIXTURES / "corpus" / "incidents-v0.json"
+PR5368_RECEIPT = ROOT / "docs/qa/receipts/2026-08-04-openmm-pr5368/context-benchmark.json"
 
 
 def test_public_manifest_has_100_independent_pinned_sources() -> None:
@@ -76,3 +78,45 @@ def test_offline_raw_smoke_graphs_validate_without_openmm_or_network() -> None:
         )
         validate_trusted_instance(CONTRACTS / "constraint-graph.schema.json", graph)
         assert _triangle_count(graph) == 1
+
+
+def test_evidence_environment_binds_receipt_to_source_and_binary(tmp_path: Path) -> None:
+    binary = tmp_path / "analyzer"
+    binary.write_bytes(b"native-test-binary")
+
+    environment = _evidence_environment(ROOT, binary)
+
+    assert len(environment["repository_revision"]) == 40
+    assert environment["repository_dirty"] is True
+    assert environment["native_analyzer_sha256"] == (
+        "0d1acd0569523708ec00734efe46b0ca103bb1bebe4ecb964e0fe4118aefeb90"
+    )
+
+
+def test_incident_corpus_fixture_hashes_and_claim_classes_are_pinned() -> None:
+    document = json.loads(INCIDENTS.read_text())
+
+    assert document["schema_version"] == "constraintguard-incident-corpus-v0"
+    assert [case["classification"] for case in document["cases"]] == [
+        "public_incident_reconstruction",
+        "authored_exact_oracle_control",
+        "authored_exact_oracle_control",
+        "authored_exact_oracle_control",
+    ]
+    for case in document["cases"]:
+        for fixture in case["fixtures"]:
+            assert file_sha256(ROOT / fixture["path"]) == fixture["sha256"]
+
+
+def test_openmm_pr5368_receipt_is_revision_and_probe_bound() -> None:
+    receipt = json.loads(PR5368_RECEIPT.read_text())
+
+    assert receipt["base_revision"] == "e91a4d9e5a21bcefdbd9468df7a6d296788108b5"
+    assert receipt["head_revision"] == "ed57db2fb7d88615f2d57288872214909b7aae97"
+    assert receipt["rounds_per_variant"] == 30
+    assert len(receipt["results"]) == 17
+    assert receipt["artifacts"]["probe_source_sha256"] == file_sha256(
+        ROOT / "benchmarks/openmm-pr5368/context_creation.cpp"
+    )
+    assert all(len(result["base_samples_ms"]) == 30 for result in receipt["results"])
+    assert all(len(result["head_samples_ms"]) == 30 for result in receipt["results"])

@@ -25,8 +25,26 @@ def test_pairs_bounded_pdb_with_openmm_system() -> None:
     assert graph["source"]["sha256"] == sha256(combined).hexdigest()
     assert graph["source"]["format"] == "openmm-system-xml+pdb"
     assert [atom["element"] for atom in graph["atoms"]] == ["H", "H", "H"]
-    assert [atom["label"] for atom in graph["atoms"]] == ["H1", "H2", "H3"]
+    assert [atom["label"] for atom in graph["atoms"]] == [
+        "A:LIN1:H1",
+        "A:LIN1:H2",
+        "A:LIN1:H3",
+    ]
     assert graph["atoms"][2]["position_nm"] == [2.0, 0.0, 0.0]
+
+
+def test_pdb_identity_uses_insertion_code_and_omits_blank_components() -> None:
+    lines = (FIXTURES / "openmm/impossible-triangle.pdb").read_bytes().splitlines()
+    with_insertion_code = bytearray(lines[1])
+    with_insertion_code[26] = ord("B")
+    serial_only = bytearray(lines[2])
+    serial_only[12:16] = b"    "
+    serial_only[17:20] = b"   "
+    serial_only[21:27] = b"      "
+
+    _, _, labels = parse_pdb_atoms(b"\n".join((with_insertion_code, serial_only)))
+
+    assert labels == ["A:IMP1B:H1", "2"]
 
 
 def test_streaming_parser_matches_frozen_expected_graph() -> None:

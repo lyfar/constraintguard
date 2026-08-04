@@ -14,7 +14,7 @@ import type { FindingKind, Severity } from "./diagnostic-schema";
   full signal from icon + label + border weight.
 */
 
-export type StatusLevel = "pass" | "warn" | "fail";
+export type StatusLevel = "pass" | "warn" | "fail" | "not-applicable";
 
 export interface SeverityMeta {
   label: string;
@@ -73,7 +73,7 @@ export const STATUS: Record<
     glyph: "✕",
   },
   warn: {
-    label: "Boundary review",
+    label: "Warning · review required",
     icon: WarningDiamondIcon,
     fg: "text-sev-warning",
     soft: "bg-sev-warning-soft",
@@ -85,6 +85,13 @@ export const STATUS: Record<
     fg: "text-sev-ok",
     soft: "bg-sev-ok-soft",
     glyph: "✓",
+  },
+  "not-applicable": {
+    label: "No applicable checks",
+    icon: ShieldWarningIcon,
+    fg: "text-sev-info",
+    soft: "bg-sev-info-soft",
+    glyph: "ℹ",
   },
 };
 

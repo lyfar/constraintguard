@@ -25,6 +25,38 @@ The local source checkout asks Cargo to refresh
 a Cargo no-op. A caller-owned native binary can be selected with
 `--native-binary PATH` or `CONSTRAINTGUARD_NATIVE=PATH`.
 
+## Output streams
+
+For a completed scientific check, stdout remains exactly the requested
+diagnostic artifact path followed by a newline. A concise human status is
+written separately to stderr:
+
+```text
+NO COVERED VIOLATION FOUND: 0 findings
+WARNING - REVIEW REQUIRED: 1 finding
+EXACT FAILURE: 1 finding
+```
+
+When all four diagnostic coverage counters are zero, the diagnostic JSON still
+has status `pass` and the command still exits `0`, but stderr instead says:
+
+```text
+NO APPLICABLE CHECKS: 0 findings
+```
+
+For a completed batch, stdout is exactly the `summary.json` path. Stderr is one
+human line with item and finding counts, or `NO APPLICABLE CHECKS` when the
+batch exits `0` with zero aggregate applicability. A batch may complete and
+publish a summary even when individual items have input or internal errors;
+those errors are represented by versioned per-item JSON files.
+
+A command-level input or internal error publishes no artifact path on stdout.
+Stderr is a single compact JSON object with no human prefix or suffix:
+
+```json
+{"kind":"input_error","message":"...","schema_version":"constraintguard-cli-error-v0"}
+```
+
 ## Stable exit codes
 
 | Code | Meaning | Diagnostic written |
@@ -66,14 +98,20 @@ The example deliberately contains pass, warning and failure cases, so it exits
       "id": "system-001",
       "system": "inputs/system-001.system.xml",
       "pdb": "inputs/system-001.pdb",
-      "engine_version": "8.5.2"
+      "engine_version": "8.5.2",
+      "platform": "Reference",
+      "tolerance": "0.001",
+      "particle_order_confirmed": true
     }
   ]
 }
 ```
 
 Paths are resolved relative to the manifest. `pdb` is optional. IDs must be
-filename-safe ASCII identifiers and unique after case folding.
+filename-safe ASCII identifiers and unique after case folding. `platform`,
+`tolerance`, and `particle_order_confirmed` are optional schema fields. If any
+numerical-context field is enabled, runtime validation requires the complete
+set: PDB, platform, tolerance, and explicit particle-order confirmation.
 
 Every accepted item is attempted. The output directory receives:
 
@@ -85,10 +123,32 @@ items/<id>.error.json
 
 `summary.json` records every outcome, status counts, bounded coverage counts,
 overall exit code, input paths, the native-binary SHA-256 and the scientific
-limitations. Per-item coverage is `null` for input/internal errors and the
-batch coverage total includes successful diagnostics only. Input errors never
-become scientific findings. The output directory must be new or empty; a retry
-uses a new directory instead of mixing current reports with stale files.
+limitations. Each item records `finding_count`; it is `null`, together with
+coverage, for input/internal errors. Batch coverage totals include successful
+diagnostics only. Input errors never become scientific findings. The output
+directory must be new or empty; a retry uses a new directory instead of mixing
+current reports with stale files.
+
+## Batch output contracts
+
+Generated batch artifacts are validated before atomic publication:
+
+- `contracts/batch-summary.schema.json` requires schema version
+  `constraintguard-batch-summary-v0`, batch/source/tool metadata, exact status
+  counts, aggregate coverage, overall exit code, every item outcome, and the
+  limitations list.
+- `contracts/item-error.schema.json` requires schema version
+  `constraintguard-item-error-v0`, item identity and source paths, engine
+  version, error kind (`input_error` or `internal_error`), and a non-empty
+  message.
+
+The bundled validator can check exported artifacts directly while preserving
+the artifact path on stdout:
+
+```sh
+uv run constraintguard validate batch-summary reports/summary.json
+uv run constraintguard validate item-error reports/items/system-001.error.json
+```
 
 ## Directory batch
 

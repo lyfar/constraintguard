@@ -29,6 +29,8 @@ JSON_FIXTURES = tuple(sorted((ROOT / "fixtures").rglob("*.json")))
 OPENMM_BATCH_SCHEMA = CONTRACTS / "openmm-batch.schema.json"
 OPENMM_CONTEXT_SCHEMA = CONTRACTS / "openmm-analysis-context.schema.json"
 OPENMM_INPUT_SCHEMA = CONTRACTS / "openmm-analysis-input.schema.json"
+BATCH_SUMMARY_SCHEMA = CONTRACTS / "batch-summary.schema.json"
+ITEM_ERROR_SCHEMA = CONTRACTS / "item-error.schema.json"
 SHIPPED_CONTRACT_FIXTURES = (
     *(
         (CONTRACTS / "constraint-graph.schema.json", path)
@@ -69,6 +71,62 @@ def _trusted_accepts(schema_path: Path, document: Any) -> bool:
     return True
 
 
+def _zero_coverage() -> dict[str, int]:
+    return {
+        "exact_complete_triangles_examined": 0,
+        "openmm_bounded_hinge_components_recognized": 0,
+        "openmm_hinge_numerical_screens_evaluated": 0,
+        "openmm_hinge_static_warnings": 0,
+    }
+
+
+def _batch_summary_document() -> dict[str, object]:
+    return {
+        "schema_version": "constraintguard-batch-summary-v0",
+        "batch_id": "constraintguard-batch-test",
+        "created_at": "2026-08-04T00:00:00+00:00",
+        "source": {"mode": "manifest", "path": "/tmp/batch.json"},
+        "tool": {"adapter_version": "0.1.0", "native_binary_sha256": "0" * 64},
+        "counts": {
+            "total": 1,
+            "pass": 1,
+            "warn": 0,
+            "fail": 0,
+            "input_error": 0,
+            "internal_error": 0,
+        },
+        "coverage": _zero_coverage(),
+        "exit_code": 0,
+        "items": [
+            {
+                "id": "demo",
+                "status": "pass",
+                "exit_code": 0,
+                "system": "/tmp/demo.system.xml",
+                "pdb": None,
+                "engine_version": "8.5.2",
+                "report": "items/demo.diagnostic.json",
+                "finding_count": 0,
+                "error": None,
+                "coverage": _zero_coverage(),
+            }
+        ],
+        "limitations": ["Bounded checks only."],
+    }
+
+
+def _item_error_document() -> dict[str, object]:
+    return {
+        "schema_version": "constraintguard-item-error-v0",
+        "id": "demo",
+        "kind": "input_error",
+        "message": "unsupported input",
+        "system": "/tmp/demo.system.xml",
+        "pdb": None,
+        "engine_version": "8.5.2",
+    }
+
+
 def _adversarial_documents() -> tuple[tuple[Path, dict[str, object]], ...]:
     graph_path, graph_fixture = CONTRACT_FIXTURES[0]
     result_path, result_fixture = CONTRACT_FIXTURES[1]
@@ -86,6 +144,8 @@ def _adversarial_documents() -> tuple[tuple[Path, dict[str, object]], ...]:
         particle_order_confirmed=True,
     )
     analysis_context = analysis_input["analysis_context"]
+    batch_summary = _batch_summary_document()
+    item_error = _item_error_document()
     documents: list[tuple[Path, dict[str, object]]] = []
 
     def add_graph(mutator: Any) -> None:
@@ -113,6 +173,16 @@ def _adversarial_documents() -> tuple[tuple[Path, dict[str, object]], ...]:
         mutator(document)
         documents.append((OPENMM_INPUT_SCHEMA, document))
 
+    def add_batch_summary(mutator: Any) -> None:
+        document = deepcopy(batch_summary)
+        mutator(document)
+        documents.append((BATCH_SUMMARY_SCHEMA, document))
+
+    def add_item_error(mutator: Any) -> None:
+        document = deepcopy(item_error)
+        mutator(document)
+        documents.append((ITEM_ERROR_SCHEMA, document))
+
     # Required properties and exact object surfaces.
     add_graph(lambda value: value.pop("source"))
     add_graph(lambda value: value.update(extra=True))
@@ -124,6 +194,10 @@ def _adversarial_documents() -> tuple[tuple[Path, dict[str, object]], ...]:
     add_context(lambda value: value.update(extra=True))
     add_analysis_input(lambda value: value.pop("graph"))
     add_analysis_input(lambda value: value.update(extra=True))
+    add_batch_summary(lambda value: value.pop("schema_version"))
+    add_batch_summary(lambda value: value.update(extra=True))
+    add_item_error(lambda value: value.pop("schema_version"))
+    add_item_error(lambda value: value.update(extra=True))
 
     # Wrong primitive types, constants, and enums.
     add_graph(lambda value: value.update(atoms="not-an-array"))
@@ -134,6 +208,8 @@ def _adversarial_documents() -> tuple[tuple[Path, dict[str, object]], ...]:
     add_manifest(lambda value: value.update(items={}))
     add_context(lambda value: value.update(uses_periodic_boundary_conditions="false"))
     add_analysis_input(lambda value: value.update(schema_version="wrong"))
+    add_batch_summary(lambda value: value.update(schema_version="wrong"))
+    add_item_error(lambda value: value.update(kind="scientific_failure"))
 
     # Pattern/decimal, array-bound, and numeric-bound failures.
     add_graph(lambda value: value["source"].update(sha256="not-a-hash"))
@@ -158,6 +234,9 @@ def _adversarial_documents() -> tuple[tuple[Path, dict[str, object]], ...]:
     add_context(lambda value: value["profile"].update(tolerance=f"0.{('1' * 129)}"))
     add_context(lambda value: value["positions"][0].update(position_nm=[0.0, 0.0]))
     add_analysis_input(lambda value: value["graph"]["source"].update(sha256="bad"))
+    add_batch_summary(lambda value: value["counts"].update(total=0))
+    add_batch_summary(lambda value: value["items"][0].update(finding_count=-1))
+    add_item_error(lambda value: value.update(message=""))
     return tuple(documents)
 
 
@@ -198,6 +277,21 @@ def test_bundled_validator_matches_reference_on_openmm_analysis_contracts() -> N
     ):
         assert _reference_accepts(schema_path, payload)
         assert _trusted_accepts(schema_path, payload)
+
+
+@pytest.mark.parametrize(
+    ("schema_path", "document"),
+    (
+        (BATCH_SUMMARY_SCHEMA, _batch_summary_document()),
+        (ITEM_ERROR_SCHEMA, _item_error_document()),
+    ),
+)
+def test_generated_batch_contracts_match_reference_validator(
+    schema_path: Path,
+    document: dict[str, object],
+) -> None:
+    assert _reference_accepts(schema_path, document)
+    assert _trusted_accepts(schema_path, document)
 
 
 @pytest.mark.parametrize("schema_path", tuple(path for path, _fixture in CONTRACT_FIXTURES))
@@ -244,6 +338,34 @@ def test_validate_command_uses_bundled_validator(
     assert main(["validate", "graph", str(document)]) == 0
     assert calls == [(CONTRACTS / "constraint-graph.schema.json", document)]
     assert capsys.readouterr().out.strip() == str(document)
+
+
+@pytest.mark.parametrize(
+    ("kind", "schema_name"),
+    (
+        ("batch-summary", "batch-summary.schema.json"),
+        ("item-error", "item-error.schema.json"),
+    ),
+)
+def test_validate_command_routes_generated_batch_contracts(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    kind: str,
+    schema_name: str,
+) -> None:
+    calls: list[tuple[Path, Path]] = []
+    document = tmp_path / f"{kind}.json"
+    document.write_text("{}", encoding="utf-8")
+
+    def recording_validate(schema_path: Path, document_path: Path) -> None:
+        calls.append((schema_path, document_path))
+
+    monkeypatch.setattr(cli, "validate_document", recording_validate)
+
+    assert main(["validate", kind, str(document)]) == 0
+    assert calls == [(CONTRACTS / schema_name, document)]
+    assert capsys.readouterr().out == f"{document}\n"
 
 
 def test_bundled_validator_fails_closed_on_unsupported_schema_keyword(tmp_path: Path) -> None:

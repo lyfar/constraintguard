@@ -1,0 +1,80 @@
+name: Bug report
+description: Report a reproducible implementation or distribution defect.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach unpublished structures, credentials, personal data, or inputs you cannot redistribute. Use a private security advisory for unpatched vulnerabilities.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Preflight
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: This is not an unpatched security vulnerability.
+          required: true
+        - label: The reproduction is safe to publish and redistribute.
+          required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Execution surface
+      options:
+        - Tagged source CLI
+        - Official GHCR image
+        - Hosted static checker
+        - Local static web build
+        - CI or HPC integration
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Revision or image digest
+      description: Give the Git tag and commit, or the exact OCI digest.
+      placeholder: v0.2.0 / commit SHA / ghcr.io/...@sha256:...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, architecture, browser or container runtime, and relevant tool versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include exact commands and a minimal redistributable fixture or fixture path.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exit code and whether a diagnostic was written.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs or diagnostic
+      description: Remove sensitive data. Paste only the smallest relevant excerpt.
+      render: text
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: State whether the same reproduction passes on another supported surface.

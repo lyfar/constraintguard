@@ -34,3 +34,9 @@ The static browser app aims to keep scientific inputs in browser memory and
 local downloads. This boundary does not cover browser extensions, the host
 operating system, a compromised dependency, or files that a user exports.
 Release no-egress receipts apply to the tested build and scenarios only.
+
+The current Content Security Policy permits `unsafe-inline` for the pre-paint
+theme bootstrap and styles, and `unsafe-eval` for bundled 3Dmol behavior. These
+compatibility exceptions weaken injection defense even though the application
+has no input-upload backend. Treat removal of either exception as a security
+improvement that still requires the production 3D viewer and no-egress tests.

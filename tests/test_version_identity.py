@@ -13,7 +13,7 @@ from constraintguard.preflight import _tool_version
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_release_surfaces_share_version_0_1_0() -> None:
+def test_release_surfaces_share_version_0_2_0() -> None:
     versions = {
         __version__,
         _tool_version(),
@@ -29,7 +29,7 @@ def test_release_surfaces_share_version_0_1_0() -> None:
         )["package"]["version"],
         json.loads((ROOT / "web/package.json").read_text(encoding="utf-8"))["version"],
     }
-    assert versions == {"0.1.0"}
+    assert versions == {"0.2.0"}
 
 
 def test_python_cli_reports_release_version(capsys: pytest.CaptureFixture[str]) -> None:
@@ -37,4 +37,4 @@ def test_python_cli_reports_release_version(capsys: pytest.CaptureFixture[str]) 
         main(["--version"])
 
     assert exit_info.value.code == 0
-    assert capsys.readouterr().out == "constraintguard 0.1.0\n"
+    assert capsys.readouterr().out == "constraintguard 0.2.0\n"

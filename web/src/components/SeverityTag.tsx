@@ -58,7 +58,9 @@ export function StatusPill({ status, className }: { status: StatusLevel; classNa
           ? "border-sev-error/50"
           : status === "warn"
             ? "border-sev-warning/50"
-            : "border-sev-ok/50",
+            : status === "not-applicable"
+              ? "border-sev-info/50"
+              : "border-sev-ok/50",
         className,
       )}
     >

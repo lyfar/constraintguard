@@ -20,6 +20,12 @@ export function DiagnosticHeader({ right }: { right?: ReactNode }) {
         </div>
         <div className="flex items-center gap-2">
           {right}
+          <a
+            className="rounded-xs px-2 py-1 text-[12px] text-ink-muted underline decoration-border-strong underline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            href="https://github.com/lyfar/constraintguard/blob/v0.2.0/docs/openmm-five-minutes.md"
+          >
+            Help
+          </a>
           <span className="hidden font-mono text-[11px] text-ink-faint md:inline">
             local processing · open-source alpha
           </span>

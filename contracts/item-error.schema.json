@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://constraintguard.local/contracts/item-error.schema.json",
+  "title": "ConstraintGuard batch item error v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "message",
+    "system",
+    "pdb",
+    "engine_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "constraintguard-item-error-v0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "kind": {
+      "enum": [
+        "input_error",
+        "internal_error"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pdb": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "engine_version": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

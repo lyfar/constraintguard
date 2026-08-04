@@ -5,6 +5,8 @@ export type WorkerRequest =
   | {
       type: "check";
       graph: ConstraintGraph;
+      runId: string;
+      createdAt: string;
       /** QA hook: force a hard worker failure to exercise the error state. */
       forceFail?: boolean;
     }

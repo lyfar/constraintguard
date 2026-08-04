@@ -86,6 +86,7 @@ class ItemOutcome:
     report: Path
     error: str | None = None
     coverage: dict[str, int] | None = None
+    finding_count: int | None = None
 
 
 def utc_now() -> str:
@@ -370,6 +371,7 @@ def analyze_openmm(
         pdb=job.pdb,
         engine_version=job.engine_version,
         report=output,
+        finding_count=diagnostic["summary"]["finding_count"],
         coverage=diagnostic["summary"]["coverage"],
     )
 
@@ -491,6 +493,21 @@ def _error_payload(job: OpenMMJob, kind: str, message: str) -> dict[str, Any]:
     }
 
 
+def _publish_generated_contract(
+    schema_name: str,
+    payload: dict[str, Any],
+    path: Path,
+    *,
+    label: str,
+) -> None:
+    try:
+        validate_trusted_instance(CONTRACTS / schema_name, payload)
+        serialized = dumps_json(payload, pretty=True, newline=True)
+    except (TypeError, ValueError) as error:
+        raise InternalError(f"generated {label} failed contract validation: {error}") from error
+    _atomic_write(path, serialized)
+
+
 def _validate_batch_jobs(jobs: list[OpenMMJob]) -> None:
     seen: dict[str, str] = {}
     for job in jobs:
@@ -572,43 +589,39 @@ def run_batch(
             )
         except InputError as error:
             error_path = items_dir / f"{job.id}.error.json"
-            _atomic_write(
+            _publish_generated_contract(
+                "item-error.schema.json",
+                _error_payload(job, "input_error", str(error)),
                 error_path,
-                dumps_json(
-                    _error_payload(job, "input_error", str(error)),
-                    pretty=True,
-                    newline=True,
-                ),
+                label="item error",
             )
             outcome = ItemOutcome(
-                job.id,
-                "input_error",
-                EXIT_INPUT,
-                job.system,
-                job.pdb,
-                job.engine_version,
-                error_path,
-                str(error),
+                id=job.id,
+                status="input_error",
+                exit_code=EXIT_INPUT,
+                system=job.system,
+                pdb=job.pdb,
+                engine_version=job.engine_version,
+                report=error_path,
+                error=str(error),
             )
         except InternalError as error:
             error_path = items_dir / f"{job.id}.error.json"
-            _atomic_write(
+            _publish_generated_contract(
+                "item-error.schema.json",
+                _error_payload(job, "internal_error", str(error)),
                 error_path,
-                dumps_json(
-                    _error_payload(job, "internal_error", str(error)),
-                    pretty=True,
-                    newline=True,
-                ),
+                label="item error",
             )
             outcome = ItemOutcome(
-                job.id,
-                "internal_error",
-                EXIT_INTERNAL,
-                job.system,
-                job.pdb,
-                job.engine_version,
-                error_path,
-                str(error),
+                id=job.id,
+                status="internal_error",
+                exit_code=EXIT_INTERNAL,
+                system=job.system,
+                pdb=job.pdb,
+                engine_version=job.engine_version,
+                report=error_path,
+                error=str(error),
             )
         outcomes.append(outcome)
 
@@ -643,6 +656,7 @@ def run_batch(
                 "pdb": str(outcome.pdb) if outcome.pdb else None,
                 "engine_version": outcome.engine_version,
                 "report": str(outcome.report.relative_to(output_dir)),
+                "finding_count": outcome.finding_count,
                 "error": outcome.error,
                 "coverage": outcome.coverage,
             }
@@ -657,12 +671,10 @@ def run_batch(
             "Input errors are reported separately and never converted into scientific findings.",
         ],
     }
-    _atomic_write(
+    _publish_generated_contract(
+        "batch-summary.schema.json",
+        summary,
         summary_path,
-        dumps_json(
-            summary,
-            pretty=True,
-            newline=True,
-        ),
+        label="batch summary",
     )
     return exit_code, summary_path

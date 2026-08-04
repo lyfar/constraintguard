@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+: "${CONSTRAINTGUARD_NATIVE:=/usr/local/libexec/constraintguard-cli}"
+export CONSTRAINTGUARD_NATIVE
+
+exec python3 -m constraintguard.cli "$@"

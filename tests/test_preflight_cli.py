@@ -20,6 +20,7 @@ from constraintguard.preflight import (
     EXIT_PASS,
     EXIT_WARNING,
     InputError,
+    InternalError,
     OpenMMJob,
     discover_openmm_directory,
     load_batch_manifest,
@@ -44,7 +45,14 @@ def native_binary() -> Path:
 
 
 @pytest.mark.parametrize(
-    ("system", "pdb", "expected_exit", "expected_status", "expected_kind"),
+    (
+        "system",
+        "pdb",
+        "expected_exit",
+        "expected_status",
+        "expected_kind",
+        "expected_summary",
+    ),
     [
         (
             "corpus/smoke/feasible-triangle.system.xml",
@@ -52,6 +60,7 @@ def native_binary() -> Path:
             EXIT_PASS,
             "pass",
             None,
+            "NO COVERED VIOLATION FOUND: 0 findings",
         ),
         (
             "openmm/degenerate-linear.system.xml",
@@ -59,6 +68,7 @@ def native_binary() -> Path:
             EXIT_WARNING,
             "warn",
             "degeneracy",
+            "WARNING - REVIEW REQUIRED: 1 finding",
         ),
         (
             "openmm/impossible-triangle.system.xml",
@@ -66,17 +76,20 @@ def native_binary() -> Path:
             EXIT_FAILURE,
             "fail",
             "exact_infeasibility",
+            "EXACT FAILURE: 1 finding",
         ),
     ],
 )
 def test_single_raw_openmm_check_uses_native_core_and_stable_exit(
     tmp_path: Path,
     native_binary: Path,
+    capsys: pytest.CaptureFixture[str],
     system: str,
     pdb: str,
     expected_exit: int,
     expected_status: str,
     expected_kind: str | None,
+    expected_summary: str,
 ) -> None:
     output = tmp_path / f"{expected_status}.diagnostic.json"
     exit_code = main(
@@ -95,7 +108,10 @@ def test_single_raw_openmm_check_uses_native_core_and_stable_exit(
         ]
     )
 
+    captured = capsys.readouterr()
     assert exit_code == expected_exit
+    assert captured.out == f"{output}\n"
+    assert captured.err == f"{expected_summary}\n"
     validate_document(CONTRACTS / "diagnostic-result.schema.json", output)
     diagnostic = load_json(output)
     assert diagnostic["summary"]["status"] == expected_status
@@ -111,6 +127,103 @@ def test_single_raw_openmm_check_uses_native_core_and_stable_exit(
     }
     kinds = [finding["kind"] for finding in diagnostic["findings"]]
     assert expected_kind is None or expected_kind in kinds
+
+
+def test_zero_applicability_prints_distinct_summary_without_changing_json_status(
+    tmp_path: Path,
+    native_binary: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    system = tmp_path / "single-constraint.system.xml"
+    system.write_text(
+        """<?xml version="1.0"?>
+<System type="System" version="1">
+  <Particles><Particle mass="12"/><Particle mass="12"/></Particles>
+  <Constraints><Constraint d="1" p1="0" p2="1"/></Constraints>
+  <Forces/>
+</System>
+""",
+        encoding="utf-8",
+    )
+    output = tmp_path / "report.diagnostic.json"
+
+    exit_code = main(
+        [
+            "check",
+            "openmm",
+            str(system),
+            "--engine-version",
+            "8.5.2-test",
+            "--output",
+            str(output),
+            "--native-binary",
+            str(native_binary),
+        ]
+    )
+
+    captured = capsys.readouterr()
+    diagnostic = load_json(output)
+    assert exit_code == EXIT_PASS
+    assert diagnostic["summary"]["status"] == "pass"
+    assert set(diagnostic["summary"]["coverage"].values()) == {0}
+    assert captured.out == f"{output}\n"
+    assert captured.err == "NO APPLICABLE CHECKS: 0 findings\n"
+
+
+def test_zero_applicability_batch_keeps_pass_contract_and_prints_distinct_summary(
+    tmp_path: Path,
+    native_binary: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    system = tmp_path / "single-constraint.system.xml"
+    system.write_text(
+        """<?xml version="1.0"?>
+<System type="System" version="1">
+  <Particles><Particle mass="12"/><Particle mass="12"/></Particles>
+  <Constraints><Constraint d="1" p1="0" p2="1"/></Constraints>
+  <Forces/>
+</System>
+""",
+        encoding="utf-8",
+    )
+    manifest = tmp_path / "batch.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": "constraintguard-openmm-batch-v0",
+                "items": [
+                    {
+                        "id": "sparse",
+                        "system": str(system),
+                        "engine_version": "8.5.2-test",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    output_dir = tmp_path / "reports"
+
+    exit_code = main(
+        [
+            "batch",
+            "manifest",
+            str(manifest),
+            "--output-dir",
+            str(output_dir),
+            "--native-binary",
+            str(native_binary),
+        ]
+    )
+
+    captured = capsys.readouterr()
+    summary = load_json(output_dir / "summary.json")
+    assert exit_code == EXIT_PASS
+    assert summary["exit_code"] == EXIT_PASS
+    assert summary["counts"]["pass"] == 1
+    assert set(summary["coverage"].values()) == {0}
+    assert captured.out == f"{output_dir / 'summary.json'}\n"
+    assert captured.err == "NO APPLICABLE CHECKS: 1 item; 0 findings\n"
 
 
 def test_single_raw_input_error_is_machine_readable_and_writes_no_diagnostic(
@@ -138,7 +251,9 @@ def test_single_raw_input_error_is_machine_readable_and_writes_no_diagnostic(
 
     assert exit_code == EXIT_INPUT
     assert not output.exists()
-    error = json.loads(capsys.readouterr().err)
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    error = json.loads(captured.err)
     assert error["schema_version"] == "constraintguard-cli-error-v0"
     assert error["kind"] == "input_error"
     assert "could not be imported" in error["message"]
@@ -259,6 +374,35 @@ def test_manifest_ids_are_unique_after_casefold(tmp_path: Path) -> None:
         load_batch_manifest(manifest)
 
 
+def test_manifest_schema_accepts_contextual_openmm_fields_used_by_loader(tmp_path: Path) -> None:
+    manifest = tmp_path / "batch.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": "constraintguard-openmm-batch-v0",
+                "items": [
+                    {
+                        "id": "contextual",
+                        "system": str(FIXTURES / "openmm/issue-3603.system.xml"),
+                        "pdb": str(FIXTURES / "openmm/issue-3603.pdb"),
+                        "engine_version": "8.5.2",
+                        "platform": "Reference",
+                        "tolerance": "0.001",
+                        "particle_order_confirmed": True,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    [job] = load_batch_manifest(manifest)
+
+    assert job.platform == "Reference"
+    assert job.tolerance == "0.001"
+    assert job.particle_order_confirmed is True
+
+
 def test_directory_ids_are_unique_after_casefold(tmp_path: Path) -> None:
     inputs = tmp_path / "inputs"
     (inputs / "Case").mkdir(parents=True)
@@ -296,6 +440,69 @@ def test_nonempty_batch_output_is_rejected_before_native_resolution(tmp_path: Pa
             native_binary=tmp_path / "must-not-be-resolved",
         )
     assert sentinel.read_text(encoding="utf-8") == "keep"
+
+
+def test_generated_batch_summary_is_validated_before_publish(
+    tmp_path: Path,
+    native_binary: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    output_dir = tmp_path / "reports"
+    job = OpenMMJob(
+        "case",
+        FIXTURES / "corpus/smoke/feasible-triangle.system.xml",
+        None,
+        "8.5.2-test",
+    )
+    reference = preflight.validate_trusted_instance
+
+    def reject_summary(schema_path: Path, document: object) -> None:
+        if schema_path.name == "batch-summary.schema.json":
+            raise ValueError("generated summary rejected")
+        reference(schema_path, document)
+
+    monkeypatch.setattr(preflight, "validate_trusted_instance", reject_summary)
+
+    with pytest.raises(InternalError, match="generated batch summary"):
+        run_batch(
+            [job],
+            output_dir,
+            source_mode="manifest",
+            source_path=tmp_path / "batch.json",
+            native_binary=native_binary,
+        )
+
+    assert not (output_dir / "summary.json").exists()
+
+
+def test_generated_item_error_is_validated_before_publish(
+    tmp_path: Path,
+    native_binary: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    malformed = tmp_path / "broken.system.xml"
+    malformed.write_text("<System", encoding="utf-8")
+    output_dir = tmp_path / "reports"
+    job = OpenMMJob("bad-input", malformed, None, "8.5.2-test")
+    reference = preflight.validate_trusted_instance
+
+    def reject_error(schema_path: Path, document: object) -> None:
+        if schema_path.name == "item-error.schema.json":
+            raise ValueError("generated item error rejected")
+        reference(schema_path, document)
+
+    monkeypatch.setattr(preflight, "validate_trusted_instance", reject_error)
+
+    with pytest.raises(InternalError, match="generated item error"):
+        run_batch(
+            [job],
+            output_dir,
+            source_mode="manifest",
+            source_path=tmp_path / "batch.json",
+            native_binary=native_binary,
+        )
+
+    assert not (output_dir / "items/bad-input.error.json").exists()
 
 
 def test_batch_retry_refuses_stale_output_directory(
@@ -435,6 +642,7 @@ def test_non_executable_native_is_machine_readable_internal_error(
     )
 
     assert completed.returncode == EXIT_INTERNAL
+    assert completed.stdout == ""
     assert "Traceback" not in completed.stderr
     assert json.loads(completed.stderr)["kind"] == "internal_error"
     assert not output.exists()
@@ -468,6 +676,7 @@ def test_unlaunchable_native_is_machine_readable_internal_error(tmp_path: Path) 
     )
 
     assert completed.returncode == EXIT_INTERNAL
+    assert completed.stdout == ""
     assert "Traceback" not in completed.stderr
     assert json.loads(completed.stderr)["kind"] == "internal_error"
     assert not output.exists()
@@ -500,6 +709,7 @@ def test_missing_cargo_is_machine_readable_internal_error(tmp_path: Path) -> Non
     )
 
     assert completed.returncode == EXIT_INTERNAL
+    assert completed.stdout == ""
     assert "Traceback" not in completed.stderr
     assert json.loads(completed.stderr)["kind"] == "internal_error"
     assert not output.exists()
@@ -508,6 +718,7 @@ def test_missing_cargo_is_machine_readable_internal_error(tmp_path: Path) -> Non
 def test_mixed_manifest_batch_preserves_every_outcome(
     tmp_path: Path,
     native_binary: Path,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     malformed = tmp_path / "broken.system.xml"
     malformed.write_text("<System", encoding="utf-8")
@@ -559,7 +770,18 @@ def test_mixed_manifest_batch_preserves_every_outcome(
         ]
     )
 
+    captured = capsys.readouterr()
     assert exit_code == EXIT_INPUT
+    assert captured.out == f"{output_dir / 'summary.json'}\n"
+    assert captured.err == (
+        "BATCH COMPLETE: 4 items; 1 pass, 1 warning, 1 failure, 1 input error, "
+        "0 internal errors; 2 findings\n"
+    )
+    validate_document(CONTRACTS / "batch-summary.schema.json", output_dir / "summary.json")
+    validate_document(
+        CONTRACTS / "item-error.schema.json",
+        output_dir / "items/bad-input.error.json",
+    )
     summary = load_json(output_dir / "summary.json")
     assert summary["schema_version"] == "constraintguard-batch-summary-v0"
     assert summary["exit_code"] == EXIT_INPUT
@@ -589,7 +811,9 @@ def test_mixed_manifest_batch_preserves_every_outcome(
             assert item["coverage"] is None
         else:
             assert item["coverage"]["exact_complete_triangles_examined"] == 1
-    assert load_json(output_dir / "items/bad-input.error.json")["kind"] == "input_error"
+    item_error = load_json(output_dir / "items/bad-input.error.json")
+    assert item_error["schema_version"] == "constraintguard-item-error-v0"
+    assert item_error["kind"] == "input_error"
     assert (
         summary["tool"]["native_binary_sha256"]
         == hashlib.sha256(native_binary.read_bytes()).hexdigest()

@@ -12,7 +12,7 @@ export interface ReproBundle {
   diagnostic_result: DiagnosticResult | null;
 }
 
-export const UI_VERSION = "0.1.0";
+export const UI_VERSION = "0.2.0";
 
 const CHECKER_NOTES: Record<CheckerSource, string> = {
   wasm: "Computed in-browser by the Rust/WASM checker in a Web Worker.",

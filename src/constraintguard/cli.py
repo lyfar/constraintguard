@@ -28,6 +28,7 @@ from constraintguard.preflight import (
     EXIT_INTERNAL,
     InputError,
     InternalError,
+    ItemOutcome,
     OpenMMJob,
     analyze_openmm,
     discover_openmm_directory,
@@ -45,7 +46,10 @@ def _parser() -> argparse.ArgumentParser:
     commands.add_parser("validate-fixtures", help="validate both schemas and demo fixtures")
 
     validate = commands.add_parser("validate", help="validate a JSON document")
-    validate.add_argument("kind", choices=("graph", "result"))
+    validate.add_argument(
+        "kind",
+        choices=("graph", "result", "batch-summary", "item-error"),
+    )
     validate.add_argument("document", type=Path)
 
     ingest = commands.add_parser("ingest", help="normalize a supported engine input to graph JSON")
@@ -116,6 +120,48 @@ def _print_command_error(kind: str, message: str) -> None:
     )
 
 
+def _print_check_summary(outcome: ItemOutcome) -> None:
+    finding_count = outcome.finding_count
+    if outcome.status == "pass" and not any((outcome.coverage or {}).values()):
+        label = "NO APPLICABLE CHECKS"
+    else:
+        label = {
+            "pass": "NO COVERED VIOLATION FOUND",
+            "warn": "WARNING - REVIEW REQUIRED",
+            "fail": "EXACT FAILURE",
+        }[outcome.status]
+    noun = "finding" if finding_count == 1 else "findings"
+    print(f"{label}: {finding_count} {noun}", file=sys.stderr)
+
+
+def _count_phrase(count: int, singular: str, plural: str | None = None) -> str:
+    noun = singular if count == 1 else plural or f"{singular}s"
+    return f"{count} {noun}"
+
+
+def _batch_summary_line(summary_path: Path) -> str:
+    try:
+        summary = load_json(summary_path)
+        counts = summary["counts"]
+        finding_count = sum(item["finding_count"] or 0 for item in summary["items"])
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        raise InternalError(f"could not read generated batch summary: {error}") from error
+    if summary["exit_code"] == 0 and not any(summary["coverage"].values()):
+        return (
+            f"NO APPLICABLE CHECKS: {_count_phrase(counts['total'], 'item')}; "
+            f"{_count_phrase(finding_count, 'finding')}"
+        )
+    return (
+        f"BATCH COMPLETE: {_count_phrase(counts['total'], 'item')}; "
+        f"{_count_phrase(counts['pass'], 'pass', 'passes')}, "
+        f"{_count_phrase(counts['warn'], 'warning')}, "
+        f"{_count_phrase(counts['fail'], 'failure')}, "
+        f"{_count_phrase(counts['input_error'], 'input error')}, "
+        f"{_count_phrase(counts['internal_error'], 'internal error')}; "
+        f"{_count_phrase(finding_count, 'finding')}"
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the local integration CLI."""
     args = _parser().parse_args(argv)
@@ -179,6 +225,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             _print_command_error("internal_error", str(error))
             return EXIT_INTERNAL
         print(args.output)
+        _print_check_summary(outcome)
         return outcome.exit_code
 
     if args.command == "batch":
@@ -196,6 +243,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 source_path=source_path,
                 native_binary=args.native_binary,
             )
+            human_summary = _batch_summary_line(summary_path)
         except InputError as error:
             _print_command_error("input_error", str(error))
             return EXIT_INPUT
@@ -203,11 +251,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             _print_command_error("internal_error", str(error))
             return EXIT_INTERNAL
         print(summary_path)
+        print(human_summary, file=sys.stderr)
         return exit_code
 
     schema_name = {
         "graph": "constraint-graph.schema.json",
         "result": "diagnostic-result.schema.json",
+        "batch-summary": "batch-summary.schema.json",
+        "item-error": "item-error.schema.json",
     }[args.kind]
     validate_document(CONTRACTS / schema_name, args.document)
     print(args.document)

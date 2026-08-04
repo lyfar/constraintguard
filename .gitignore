@@ -22,3 +22,4 @@ test-results/
 artifacts/
 .constraintguard-corpus/
 benchmark-results/
+.openmm-pr5368-probes/

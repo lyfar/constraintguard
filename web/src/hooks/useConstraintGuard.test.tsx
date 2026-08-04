@@ -8,13 +8,16 @@ class FakeWorker {
 
   onmessage: ((event: MessageEvent) => void) | null = null;
   onerror: ((event: ErrorEvent) => void) | null = null;
+  messages: unknown[] = [];
   terminated = false;
 
   constructor() {
     FakeWorker.instances.push(this);
   }
 
-  postMessage() {}
+  postMessage(message: unknown) {
+    this.messages.push(message);
+  }
 
   terminate() {
     this.terminated = true;
@@ -60,5 +63,20 @@ describe("useConstraintGuard worker invalidation", () => {
     act(() => result.current.loadLammpsFile(oversized));
     expect(pending.terminated).toBe(true);
     expect(result.current.state.phase).toBe("invalid");
+  });
+
+  it("sends real runtime provenance with every browser check", () => {
+    const { result } = renderHook(() => useConstraintGuard());
+
+    act(() => result.current.loadDemo("impossible-triangle"));
+
+    expect(FakeWorker.instances[0].messages[0]).toMatchObject({
+      type: "check",
+      runId: expect.stringMatching(/^browser-/),
+      createdAt: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/),
+    });
+    expect(FakeWorker.instances[0].messages[0]).not.toMatchObject({
+      createdAt: "1970-01-01T00:00:00Z",
+    });
   });
 });

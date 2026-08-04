@@ -76,8 +76,8 @@ Sources are primary (issue tracker / vendor docs / mailing list) unless marked
 |---|---|---|
 | EXACT (certificate) | 4 (#1, #19, #20, #22) | ~16% |
 | STATIC (graph/param) | 11 (#3,4,5,6,11,12,13,14,15,24,25) | ~44% |
-| HEURISTIC-only (tol/clash) | 1 (#10); several as secondary component | ~4% |
-| NOT pre-detectable | 4 (#7,8,9,16,17 → 5 lines, 2 mechanisms) | ~20% |
+| HEURISTIC-only (tol/clash) | 2 (#10, #18); several as secondary component | ~8% |
+| NOT pre-detectable | 5 (#7, #8, #9, #16, #17; four mechanisms) | ~20% |
 | Mixed EXACT/STATIC + HEURISTIC | #2, #4, #14, #19, #21, #23 | overlap |
 
 ## Interpretation

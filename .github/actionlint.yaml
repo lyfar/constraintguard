@@ -1,0 +1,6 @@
+paths:
+  .github/workflows/container-release.yml:
+    ignore:
+      # GitHub Actions supports concurrency.queue, but actionlint 1.7.12 and
+      # its current main branch have not added that schema key yet.
+      - 'unexpected key "queue" for "concurrency" section'

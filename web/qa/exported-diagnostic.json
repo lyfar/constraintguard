@@ -1,7 +1,7 @@
 {
   "schema_version": "constraintguard-diagnostic-v0",
-  "run_id": "constraintguard-wasm",
-  "created_at": "1970-01-01T00:00:00Z",
+  "run_id": "browser-a029a98b-17a2-46f6-a641-f9464ac9ef60",
+  "created_at": "2026-08-04T05:15:12.261Z",
   "source": {
     "name": "impossible-triangle",
     "format": "fixture",
@@ -126,7 +126,7 @@
     }
   ],
   "provenance": {
-    "tool_version": "0.1.0",
+    "tool_version": "0.2.0",
     "math_sources": [
       "Lean Pool #271 DistanceGeometry.schoenberg",
       "Lean Pool #271 cayleyMenger_det_triangle",

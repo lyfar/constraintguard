@@ -138,7 +138,13 @@ export function useConstraintGuard(initialScenario: Scenario = "normal"): Contro
         });
       };
 
-      const req: WorkerRequest = { type: "check", graph, forceFail };
+      const req: WorkerRequest = {
+        type: "check",
+        graph,
+        runId: `browser-${crypto.randomUUID()}`,
+        createdAt: new Date().toISOString(),
+        forceFail,
+      };
       worker.postMessage(req);
     },
     [invalidatePending, teardownWorker],
@@ -337,7 +343,7 @@ export function useConstraintGuard(initialScenario: Scenario = "normal"): Contro
               ...(pdbText !== undefined ? { pdb: pdbText } : {}),
               systemName: xml.name,
               ...(pdb ? { pdbName: pdb.name } : {}),
-              engineVersion: "unspecified-browser-import",
+              engineVersion: "auto",
             },
             input,
           );

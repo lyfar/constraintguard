@@ -29,12 +29,15 @@ export function ModelInspector({
         <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-faint">
           Atoms · {atoms.length}
         </h4>
+        <p className="mb-2 text-[12px] text-ink-faint">
+          PDB identity uses chain:residue:atom name when available.
+        </p>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-[12.5px]">
             <thead>
               <tr className="border-b border-border text-left text-ink-faint">
                 <th className="py-1.5 pr-3 font-medium">#</th>
-                <th className="py-1.5 pr-3 font-medium">Label</th>
+                <th className="py-1.5 pr-3 font-medium">PDB identity</th>
                 <th className="py-1.5 pr-3 font-medium">El</th>
                 <th className="py-1.5 pr-3 font-medium">Position (nm)</th>
                 <th className="py-1.5 font-medium">Flag</th>

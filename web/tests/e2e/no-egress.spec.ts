@@ -86,7 +86,15 @@ test("raw OpenMM check makes no off-origin request and reruns offline", async ({
           },
           "imported",
         );
-        const checked = await send({ type: "check", graph: imported.raw }, "result");
+        const checked = await send(
+          {
+            type: "check",
+            graph: imported.raw,
+            runId: "browser-no-egress-warm",
+            createdAt: "2026-08-04T00:00:00Z",
+          },
+          "result",
+        );
         return JSON.stringify(checked.raw);
       },
       { url: workerUrl ?? "", ...rawInput },
@@ -127,7 +135,15 @@ test("raw OpenMM check makes no off-origin request and reruns offline", async ({
         },
         "imported",
       );
-      const checked = await send({ type: "check", graph: imported.raw }, "result");
+      const checked = await send(
+        {
+          type: "check",
+          graph: imported.raw,
+          runId: "browser-no-egress-offline",
+          createdAt: "2026-08-04T00:00:01Z",
+        },
+        "result",
+      );
       return JSON.stringify(checked.raw);
     }, rawInput);
     expect(offlineResultBody).toContain("Impossible constrained triangle");

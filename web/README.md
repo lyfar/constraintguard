@@ -7,6 +7,10 @@ System XML with an optional single-model PDB, the bounded
 checker run in a Web Worker; the UI reviews and exports the resulting
 `constraintguard-diagnostic-v0`.
 
+The System XML is required because it contains the target constraints. A PDB
+alone is not a supported input. Export a matching pair from one OpenMM topology
+with [OpenMM in five minutes](../docs/openmm-five-minutes.md).
+
 The browser runs exact complete-triangle checks and static recognition of the
 supported OpenMM hinge motif. It does not run the optional pinned OpenMM 8.5.2
 `Reference` supplied-state numerical screen; that screen is CLI-only.
@@ -44,6 +48,11 @@ bun run e2e
 6. **Export** the diagnostic or a `constraintguard-repro-v0` bundle with checker
    provenance.
 
+A live browser run records a fresh run ID and timestamp. OpenMM imports use the
+serialized `openmmVersion` when present and say `unknown` when it is absent.
+Stored fixture reports remain under an explicit advanced action and are labeled
+as stored, not computed.
+
 ## Boundaries
 
 The viewer reports exactness only for the complete-triangle predicate and its
@@ -66,3 +75,8 @@ these checks cannot prove that same-order, mass-compatible files share topology
 or provenance. Hydrogen-mass repartitioned, isotope-labelled, virtual-site, and
 coarse-grained mappings require a future explicit mapping format; omit the PDB
 until then.
+
+When no complete constrained triangle or supported hinge exists, the UI says
+**No applicable checks**. That presentation is neutral even though the frozen
+v0 JSON status remains `pass` with exit `0`; automation must inspect the
+coverage counters.

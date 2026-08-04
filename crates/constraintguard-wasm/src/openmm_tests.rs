@@ -14,6 +14,14 @@ fn imports_openmm_xml_and_optional_pdb() {
     assert_eq!(graph.atoms.len(), 3);
     assert_eq!(graph.atoms[1].element, "H");
     assert_eq!(graph.atoms[1].position_nm, Some([1.0, 0.0, 0.0]));
+    assert_eq!(
+        graph
+            .atoms
+            .iter()
+            .map(|atom| atom.label.as_deref())
+            .collect::<Vec<_>>(),
+        vec![Some("A:IMP1:H1"), Some("A:IMP1:H2"), Some("A:IMP1:H3")]
+    );
     assert_eq!(graph.constraints[2].normalized_nm, "3");
     assert_eq!(graph.source.format, "openmm-system-xml+pdb");
     assert_eq!(
@@ -32,6 +40,49 @@ fn imports_openmm_xml_and_optional_pdb() {
     assert_eq!(
         without_pdb.source.sha256,
         "b58849348b4257c96c703ba5c98ebae59eb35a795fa445a1b25bc2fce8057c09"
+    );
+}
+
+#[test]
+fn pdb_identity_uses_insertion_code_and_omits_blank_components() {
+    let mut atom_lines = PDB
+        .lines()
+        .filter(|line| line.starts_with("ATOM"))
+        .take(2)
+        .map(|line| line.as_bytes().to_vec())
+        .collect::<Vec<_>>();
+    atom_lines[0][26] = b'B';
+    atom_lines[1][12..16].fill(b' ');
+    atom_lines[1][17..20].fill(b' ');
+    atom_lines[1][21..27].fill(b' ');
+    let pdb = String::from_utf8(atom_lines.join(&b'\n')).unwrap();
+    let system = "<System><Particles><Particle mass=\"1\"/><Particle mass=\"1\"/>\
+        </Particles><Constraints/></System>";
+
+    let graph =
+        import_openmm_graph(system, Some(&pdb), "system.xml", Some("model.pdb"), "8").unwrap();
+
+    assert_eq!(graph.atoms[0].label.as_deref(), Some("A:IMP1B:H1"));
+    assert_eq!(graph.atoms[1].label.as_deref(), Some("2"));
+}
+
+#[test]
+fn browser_import_uses_the_serialized_openmm_version_when_available() {
+    let graph = import_openmm_graph(
+        ISSUE_XML,
+        Some(ISSUE_PDB),
+        "issue-3603.system.xml",
+        Some("issue-3603.pdb"),
+        "auto",
+    )
+    .unwrap();
+    assert_eq!(graph.source.engine_version, "8.5.2");
+
+    let graph_without_serialized_version =
+        import_openmm_graph(XML, None, "system.xml", None, "auto").unwrap();
+    assert_eq!(
+        graph_without_serialized_version.source.engine_version,
+        "unknown"
     );
 }
 
