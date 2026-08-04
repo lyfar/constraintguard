@@ -36,7 +36,7 @@ body:
     attributes:
       label: Revision or image digest
       description: Give the Git tag and commit, or the exact OCI digest.
-      placeholder: v0.2.2 / commit SHA / ghcr.io/...@sha256:...
+      placeholder: v0.2.3 / commit SHA / ghcr.io/...@sha256:...
     validations:
       required: true
   - type: input

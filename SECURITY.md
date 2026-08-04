@@ -28,6 +28,15 @@ Scientific correctness reports without a security impact can use a public
 issue. Describe the exact predicate, operands, expected result, and independent
 oracle.
 
+## OCI release gate
+
+The release lane resolves the candidate index to exact `linux/amd64` and
+`linux/arm64` child manifests. Both children must pass the hardened runtime
+smoke and a pinned Trivy scan for `HIGH` and `CRITICAL` OS and library
+findings, including unfixed findings, before the parent receives public release
+aliases. A passing scan describes one scanner/database revision; it is not a
+claim that the image has no security risk.
+
 ## Security boundary
 
 The static browser app aims to keep scientific inputs in browser memory and

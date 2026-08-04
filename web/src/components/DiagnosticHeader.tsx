@@ -22,7 +22,7 @@ export function DiagnosticHeader({ right }: { right?: ReactNode }) {
           {right}
           <a
             className="rounded-xs px-2 py-1 text-[12px] text-ink-muted underline decoration-border-strong underline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            href="https://github.com/lyfar/constraintguard/blob/v0.2.2/docs/openmm-five-minutes.md"
+            href="https://github.com/lyfar/constraintguard/blob/v0.2.3/docs/openmm-five-minutes.md"
           >
             Help
           </a>

@@ -214,6 +214,30 @@ jobs:
           --pull
           --platform linux/arm64
           "$IMAGE_NAME@${{ steps.platforms.outputs.arm64_digest }}"
+      - name: Scan exact manifest on linux/amd64 with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.73.0
+          scan-type: image
+          image-ref: ${{ env.IMAGE_NAME }}@${{ steps.platforms.outputs.amd64_digest }}
+          format: table
+          exit-code: "1"
+          ignore-unfixed: "false"
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+          scanners: vuln
+      - name: Scan exact manifest on linux/arm64 with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.73.0
+          scan-type: image
+          image-ref: ${{ env.IMAGE_NAME }}@${{ steps.platforms.outputs.arm64_digest }}
+          format: table
+          exit-code: "1"
+          ignore-unfixed: "false"
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+          scanners: vuln
       - name: Re-prove final GHCR tags are absent
         run: >-
           scripts/assert-ghcr-tags-absent.sh

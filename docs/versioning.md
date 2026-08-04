@@ -24,7 +24,7 @@ produce a local development wheel.
 | Exit codes | `0`, `10`, `20`, `30`, and `70` keep the meanings documented in `docs/cli.md` throughout `0.x`. |
 | Adapters | Patch releases may reject an input previously accepted only to close unsafe, ambiguous, or incorrectly claimed behavior. New accepted syntax or an intentional boundary change requires a minor release and updated fixtures. |
 | Predicates | The predicate name, applicability rule, classification, and algorithm version form one compatibility unit. A semantic change requires a new identifier or minor release plus a new receipt. |
-| OCI image | Exact `vX.Y.Z` and peeled `sha-<full-commit>` aliases are workflow-treated as immutable: the release lane refuses existing tags, but GHCR does not enforce registry immutability against external writers. Alpha releases do not publish `latest` or moving minor aliases. Both `linux/amd64` and `linux/arm64` child manifest digests are bound to one candidate index and smoked before alias publication. |
+| OCI image | Exact `vX.Y.Z` and peeled `sha-<full-commit>` aliases are workflow-treated as immutable: the release lane refuses existing tags, but GHCR does not enforce registry immutability against external writers. Alpha releases do not publish `latest` or moving minor aliases. Both `linux/amd64` and `linux/arm64` child manifest digests are bound to one candidate index, hardened-smoked, and scanned for `HIGH`/`CRITICAL` OS and library findings before alias publication. |
 | Browser | Exported diagnostics remain governed by their JSON schema version. UI layout and explanatory copy may change in patches when contract meaning does not. |
 
 ## Release levels

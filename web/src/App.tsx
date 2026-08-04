@@ -168,9 +168,9 @@ export function App() {
             Tagged source{" "}
             <a
               className="underline decoration-border underline-offset-2 hover:text-ink-muted"
-              href="https://github.com/lyfar/constraintguard/tree/v0.2.2"
+              href="https://github.com/lyfar/constraintguard/tree/v0.2.3"
             >
-              v0.2.2
+              v0.2.3
             </a>{" "}
             is available on GitHub under Apache-2.0. Third-party licenses and notices are available
             in the{" "}

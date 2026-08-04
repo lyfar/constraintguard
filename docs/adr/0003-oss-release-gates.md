@@ -60,6 +60,12 @@ static site from pinned dependencies. Release checks cover licenses,
 checksums, known-vulnerability audit scope, browser storage, request egress,
 and native/WASM parity.
 
+For an OCI release, both exact runtime child manifests must pass the hardened
+smoke and a pinned Trivy scan for `HIGH` and `CRITICAL` OS and library findings,
+including findings without a package fix. These checks run before final aliases
+are created. A scanner error blocks promotion; a clean scan is bound only to
+the recorded scanner and database revision.
+
 Skipped checks block the release unless the release notes identify the missing
 platform and omit the affected artifact.
 
@@ -75,5 +81,7 @@ exit codes and browser outcomes.
 - Benchmark populations cannot be inflated with authored mutations.
 - A fast scan says nothing about scientific coverage when no predicate applies.
 - Release automation supplies provenance, not a broad correctness claim.
+- A clean vulnerability scan is revision-bound evidence, not a claim that an
+  image has no security risk.
 - Maintainers publish failures and unsupported cases instead of filtering them
   after a run.

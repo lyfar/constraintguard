@@ -60,11 +60,11 @@ Or run the official container with inputs mounted read-only:
 
 ```sh
 mkdir -p output
-docker pull ghcr.io/lyfar/constraintguard:v0.2.2
+docker pull ghcr.io/lyfar/constraintguard:v0.2.3
 docker run --rm --network none \
   --mount "type=bind,src=$PWD,dst=/input,readonly" \
   --mount "type=bind,src=$PWD/output,dst=/output" \
-  ghcr.io/lyfar/constraintguard:v0.2.2 \
+  ghcr.io/lyfar/constraintguard:v0.2.3 \
   check openmm /input/system.xml \
     --pdb /input/positions.pdb \
     --engine-version 8.5.2 \
@@ -193,7 +193,7 @@ redistributable provenance. Report security issues through
 
 Contributor routes: [add an adapter](docs/contributing/adapters.md),
 [add a predicate](docs/contributing/predicates.md), and
-[support policy](SUPPORT.md). See the [v0.2.2 release notes](docs/releases/v0.2.2.md)
+[support policy](SUPPORT.md). See the [v0.2.3 release notes](docs/releases/v0.2.3.md)
 for tested surfaces and known gaps.
 
 ## License and citation
