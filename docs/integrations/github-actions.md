@@ -43,7 +43,7 @@ jobs:
             --security-opt no-new-privileges \
             --mount "type=bind,src=$PWD/scientific-inputs,dst=/input,readonly" \
             --mount "type=bind,src=$PWD/constraintguard-output,dst=/output" \
-            ghcr.io/lyfar/constraintguard:v0.2.1 \
+            ghcr.io/lyfar/constraintguard:v0.2.2 \
             check openmm /input/system.xml \
               --pdb /input/positions.pdb \
               --engine-version 8.5.2 \
@@ -52,7 +52,7 @@ jobs:
           set -e
 
           printf '%s\n' "$status" > constraintguard-output/exit-code.txt
-          printf '%s\n' 'ghcr.io/lyfar/constraintguard:v0.2.1' \
+          printf '%s\n' 'ghcr.io/lyfar/constraintguard:v0.2.2' \
             > constraintguard-output/image.txt
 
           case "$status" in

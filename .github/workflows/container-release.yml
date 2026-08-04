@@ -150,6 +150,7 @@ jobs:
           cache-from: type=gha,scope=constraintguard-oci
           cache-to: type=gha,mode=max,scope=constraintguard-oci
       - name: Verify digest and exact runtime platforms
+        id: platforms
         shell: bash
         run: |
           digest='${{ steps.build.outputs.digest }}'
@@ -161,6 +162,8 @@ jobs:
             > "$RUNNER_TEMP/constraintguard-index.json"
           python3 - "$RUNNER_TEMP/constraintguard-index.json" <<'PY'
           import json
+          import os
+          import re
           import sys
           from pathlib import Path
 
@@ -169,7 +172,7 @@ jobs:
           if not isinstance(manifests, list):
               raise SystemExit("published digest is not a multi-architecture image index")
 
-          platforms = []
+          runtime_manifests = {}
           for descriptor in manifests:
               if not isinstance(descriptor, dict) or not isinstance(descriptor.get("platform"), dict):
                   raise SystemExit("image index contains a descriptor without platform metadata")
@@ -180,24 +183,37 @@ jobs:
                   continue
               if not isinstance(os_name, str) or not isinstance(architecture, str):
                   raise SystemExit("image index contains invalid platform metadata")
-              platforms.append(f"{os_name}/{architecture}")
+              digest = descriptor.get("digest")
+              if not isinstance(digest, str) or re.fullmatch(r"sha256:[0-9a-f]{64}", digest) is None:
+                  raise SystemExit("runtime manifest has no canonical sha256 digest")
+              platform = (os_name, architecture)
+              if platform in runtime_manifests:
+                  raise SystemExit(f"image index contains duplicate runtime platform {platform!r}")
+              runtime_manifests[platform] = digest
 
-          expected = ["linux/amd64", "linux/arm64"]
-          if sorted(platforms) != expected:
-              raise SystemExit(f"runtime platform set is {sorted(platforms)!r}, expected {expected!r}")
+          expected = {("linux", "amd64"), ("linux", "arm64")}
+          if set(runtime_manifests) != expected:
+              actual = sorted(f"{os_name}/{architecture}" for os_name, architecture in runtime_manifests)
+              raise SystemExit(f"runtime platform set is {actual!r}, expected ['linux/amd64', 'linux/arm64']")
+          if len(set(runtime_manifests.values())) != len(expected):
+              raise SystemExit("runtime platforms unexpectedly share one manifest digest")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"amd64_digest={runtime_manifests[('linux', 'amd64')]}", file=output)
+              print(f"arm64_digest={runtime_manifests[('linux', 'arm64')]}", file=output)
           PY
-      - name: Smoke exact digest on linux/amd64
+      - name: Smoke exact manifest on linux/amd64
         run: >-
           scripts/smoke-oci.sh
           --pull
           --platform linux/amd64
-          "$IMAGE_NAME@${{ steps.build.outputs.digest }}"
-      - name: Smoke exact digest on linux/arm64
+          "$IMAGE_NAME@${{ steps.platforms.outputs.amd64_digest }}"
+      - name: Smoke exact manifest on linux/arm64
         run: >-
           scripts/smoke-oci.sh
           --pull
           --platform linux/arm64
-          "$IMAGE_NAME@${{ steps.build.outputs.digest }}"
+          "$IMAGE_NAME@${{ steps.platforms.outputs.arm64_digest }}"
       - name: Re-prove final GHCR tags are absent
         run: >-
           scripts/assert-ghcr-tags-absent.sh

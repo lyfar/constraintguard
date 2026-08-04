@@ -58,7 +58,7 @@
     }
   ],
   "provenance": {
-    "tool_version": "0.2.1",
+    "tool_version": "0.2.2",
     "math_sources": [
       "Lean Pool #271 DistanceGeometry.schoenberg",
       "Lean Pool #271 Cayley-Menger triangle identity"
