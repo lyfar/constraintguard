@@ -1,0 +1,89 @@
+name: Scientific correctness report
+description: Dispute a predicate result, applicability rule, or independent oracle.
+title: "scientific: "
+labels:
+  - scientific-correctness
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is for bounded scientific correctness, not clinical or therapeutic advice. Do not upload private or non-redistributable molecular data.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Preflight
+      options:
+        - label: I read the documented predicate boundary and searched existing issues.
+          required: true
+        - label: The reproduction and oracle evidence are safe to publish and redistribute.
+          required: true
+        - label: I am not asking ConstraintGuard to validate a biological, therapeutic, or clinical conclusion.
+          required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Revision or image digest
+      placeholder: v0.2.0 / commit SHA / ghcr.io/...@sha256:...
+    validations:
+      required: true
+  - type: input
+    id: predicate
+    attributes:
+      label: Predicate or applicability rule
+      description: Name the exact check and, when available, its algorithm or profile version.
+    validations:
+      required: true
+  - type: dropdown
+    id: disagreement
+    attributes:
+      label: Disagreement type
+      options:
+        - Incorrect applicability count
+        - Incorrect pass or no-finding result
+        - Incorrect warning
+        - Incorrect exact finding
+        - Incorrect unsupported-input decision
+        - Misleading diagnostic explanation
+    validations:
+      required: true
+  - type: textarea
+    id: operands
+    attributes:
+      label: Exact operands and observed result
+      description: Give serialized values, units, source format, exit code, and relevant diagnostic fields.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and reasoning
+      description: Separate the expected bounded result from broader engine or biological conclusions.
+    validations:
+      required: true
+  - type: textarea
+    id: oracle
+    attributes:
+      label: Independent oracle
+      description: Link or describe an implementation, derivation, publication, or hand calculation independent from ConstraintGuard.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal redistributable reproduction
+      description: Include commands and provenance for any attached fixture.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Input provenance and license
+      description: Give source URL, immutable revision, license, retrieval date, SHA-256, or state that the minimal fixture is authored by you.
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Known limitations or counter-evidence
+      description: Include non-applicable cases or evidence that weakens the proposed interpretation.

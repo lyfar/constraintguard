@@ -1,5 +1,5 @@
 {
   "interaction": "select-finding",
-  "latencyMs": 9.100000023841858,
+  "latencyMs": 13,
   "budgetMs": 200
 }

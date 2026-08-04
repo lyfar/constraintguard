@@ -1,0 +1,257 @@
+name: Container release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/constraintguard
+
+jobs:
+  full-ci:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: full-ci
+    runs-on: ubuntu-latest
+    concurrency:
+      group: constraintguard-container-release
+      queue: max
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Verify release tag, peeled commit, and source versions
+        id: identity
+        shell: bash
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "release tag must be vMAJOR.MINOR.PATCH with an optional prerelease" >&2
+            exit 1
+          fi
+
+          commit_sha=$(git rev-list -n 1 "$GITHUB_REF_NAME")
+          checkout_sha=$(git rev-parse HEAD)
+          if [[ ! "$commit_sha" =~ ^[0-9a-f]{40}$ ]] || [[ "$checkout_sha" != "$commit_sha" ]]; then
+            echo "release checkout does not match the tag's peeled commit" >&2
+            exit 1
+          fi
+
+          version=${GITHUB_REF_NAME#v}
+          python3 - "$version" <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          expected = sys.argv[1]
+
+          def toml_version(path, section):
+              source = Path(path).read_text()
+              body = re.search(
+                  rf"^\[{re.escape(section)}\]\s*$([\s\S]*?)(?=^\[|\Z)",
+                  source,
+                  re.MULTILINE,
+              )
+              if body is None:
+                  raise SystemExit(f"could not read [{section}] from {path}")
+              version = re.search(r'^version\s*=\s*"([^"]+)"\s*$', body.group(1), re.MULTILINE)
+              if version is None:
+                  raise SystemExit(f"could not read version from [{section}] in {path}")
+              return version.group(1)
+
+          versions = {
+              "Cargo workspace": toml_version("Cargo.toml", "workspace.package"),
+              "Rust core": toml_version("crates/constraintguard-core/Cargo.toml", "package"),
+              "Rust WASM": toml_version("crates/constraintguard-wasm/Cargo.toml", "package"),
+              "Python project": toml_version("pyproject.toml", "project"),
+              "web package": json.loads(Path("web/package.json").read_text())["version"],
+          }
+          source = Path("src/constraintguard/__init__.py").read_text()
+          match = re.search(r'^__version__ = "([^"]+)"$', source, re.MULTILINE)
+          if match is None:
+              raise SystemExit("could not read Python runtime version")
+          versions["Python runtime"] = match.group(1)
+          citation = re.search(
+              r'^version:\s*["\']?([^\s"\']+)["\']?\s*$',
+              Path("CITATION.cff").read_text(),
+              re.MULTILINE,
+          )
+          if citation is None:
+              raise SystemExit("could not read CITATION.cff version")
+          versions["citation"] = citation.group(1)
+          mismatches = [f"{name}: {version}" for name, version in versions.items() if version != expected]
+          if mismatches:
+              raise SystemExit("tag/source version mismatch: " + ", ".join(mismatches))
+          PY
+
+          echo "commit_sha=$commit_sha" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Prove final GHCR tags are absent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER_TYPE: ${{ github.event.repository.owner.type }}
+        run: >-
+          scripts/assert-ghcr-tags-absent.sh
+          "$GITHUB_REPOSITORY_OWNER"
+          "$OWNER_TYPE"
+          constraintguard
+          "$GITHUB_REF_NAME"
+          "sha-${{ steps.identity.outputs.commit_sha }}"
+      - uses: docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8 # v4.2.0
+      - uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4.2.0
+      - name: Log in to GHCR
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Derive OCI metadata without a moving latest tag
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          flavor: latest=false
+          tags: |
+            type=semver,pattern=v{{version}}
+            type=raw,value=sha-${{ steps.identity.outputs.commit_sha }}
+          labels: |
+            org.opencontainers.image.title=ConstraintGuard
+            org.opencontainers.image.description=Experimental local molecular distance-constraint checker
+            org.opencontainers.image.documentation=https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/docs/distribution.md
+            org.opencontainers.image.licenses=Apache-2.0
+            org.opencontainers.image.version=${{ steps.identity.outputs.version }}
+            org.opencontainers.image.revision=${{ steps.identity.outputs.commit_sha }}
+          annotations: |
+            org.opencontainers.image.version=${{ steps.identity.outputs.version }}
+            org.opencontainers.image.revision=${{ steps.identity.outputs.commit_sha }}
+      - name: Build and push the untagged multi-architecture image by digest
+        id: build
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
+        with:
+          context: .
+          file: Containerfile
+          platforms: linux/amd64,linux/arm64
+          outputs: type=image,name=${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          build-args: |
+            OCI_VERSION=${{ steps.identity.outputs.version }}
+            OCI_REVISION=${{ steps.identity.outputs.commit_sha }}
+          provenance: mode=max
+          sbom: true
+          cache-from: type=gha,scope=constraintguard-oci
+          cache-to: type=gha,mode=max,scope=constraintguard-oci
+      - name: Verify digest and exact runtime platforms
+        shell: bash
+        run: |
+          digest='${{ steps.build.outputs.digest }}'
+          if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "build did not return a canonical sha256 digest" >&2
+            exit 1
+          fi
+          docker buildx imagetools inspect "$IMAGE_NAME@$digest" --raw \
+            > "$RUNNER_TEMP/constraintguard-index.json"
+          python3 - "$RUNNER_TEMP/constraintguard-index.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          index = json.loads(Path(sys.argv[1]).read_text())
+          manifests = index.get("manifests")
+          if not isinstance(manifests, list):
+              raise SystemExit("published digest is not a multi-architecture image index")
+
+          platforms = []
+          for descriptor in manifests:
+              if not isinstance(descriptor, dict) or not isinstance(descriptor.get("platform"), dict):
+                  raise SystemExit("image index contains a descriptor without platform metadata")
+              platform = descriptor["platform"]
+              os_name = platform.get("os")
+              architecture = platform.get("architecture")
+              if (os_name, architecture) == ("unknown", "unknown"):
+                  continue
+              if not isinstance(os_name, str) or not isinstance(architecture, str):
+                  raise SystemExit("image index contains invalid platform metadata")
+              platforms.append(f"{os_name}/{architecture}")
+
+          expected = ["linux/amd64", "linux/arm64"]
+          if sorted(platforms) != expected:
+              raise SystemExit(f"runtime platform set is {sorted(platforms)!r}, expected {expected!r}")
+          PY
+      - name: Smoke exact digest on linux/amd64
+        run: >-
+          scripts/smoke-oci.sh
+          --pull
+          --platform linux/amd64
+          "$IMAGE_NAME@${{ steps.build.outputs.digest }}"
+      - name: Smoke exact digest on linux/arm64
+        run: >-
+          scripts/smoke-oci.sh
+          --pull
+          --platform linux/arm64
+          "$IMAGE_NAME@${{ steps.build.outputs.digest }}"
+      - name: Re-prove final GHCR tags are absent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER_TYPE: ${{ github.event.repository.owner.type }}
+        run: >-
+          scripts/assert-ghcr-tags-absent.sh
+          "$GITHUB_REPOSITORY_OWNER"
+          "$OWNER_TYPE"
+          constraintguard
+          "$GITHUB_REF_NAME"
+          "sha-${{ steps.identity.outputs.commit_sha }}"
+      - name: Promote only the tested digest to final tags
+        shell: bash
+        run: |
+          digest='${{ steps.build.outputs.digest }}'
+          docker buildx imagetools create \
+            --tag "$IMAGE_NAME:$GITHUB_REF_NAME" \
+            --tag "$IMAGE_NAME:sha-${{ steps.identity.outputs.commit_sha }}" \
+            --metadata-file "$RUNNER_TEMP/constraintguard-aliases.json" \
+            "$IMAGE_NAME@$digest"
+
+          python3 - "$RUNNER_TEMP/constraintguard-aliases.json" "$digest" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          metadata = json.loads(Path(sys.argv[1]).read_text())
+          expected = sys.argv[2]
+          descriptor = metadata.get("containerimage.descriptor")
+          if not isinstance(descriptor, dict) or descriptor.get("digest") != expected:
+              raise SystemExit("alias creation did not preserve the tested digest")
+          PY
+
+          for tag in "$GITHUB_REF_NAME" "sha-${{ steps.identity.outputs.commit_sha }}"; do
+            manifest_file="$RUNNER_TEMP/constraintguard-${tag//[^A-Za-z0-9_.-]/_}.json"
+            docker buildx imagetools inspect "$IMAGE_NAME:$tag" \
+              --format '{{json .Manifest}}' > "$manifest_file"
+            python3 - "$manifest_file" "$digest" "$tag" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          manifest = json.loads(Path(sys.argv[1]).read_text())
+          if manifest.get("digest") != sys.argv[2]:
+              raise SystemExit(f"published digest mismatch for tag {sys.argv[3]}")
+          PY
+          done
+      - name: Publish tested references in the job summary
+        run: |
+          {
+            echo "$IMAGE_NAME:$GITHUB_REF_NAME"
+            echo "$IMAGE_NAME:sha-${{ steps.identity.outputs.commit_sha }}"
+            echo "$IMAGE_NAME@${{ steps.build.outputs.digest }}"
+          } >> "$GITHUB_STEP_SUMMARY"

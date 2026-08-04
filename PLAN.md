@@ -13,19 +13,27 @@ expands scientific evidence before it expands scientific claims.
 - Historical 100-system public benchmark receipt, explicitly unbound from the
   public release, plus controlled pass/warn/fail smoke cases.
 - Warning-only OpenMM issue 3603 profile defined in ADR 0004.
+- Browser provenance bound to each run, a neutral no-applicable-checks state,
+  and PDB chain/residue/atom identities.
+- Non-root, multi-architecture OCI distribution with offline read-only smoke
+  tests for exit codes `0`, `10`, `20`, and `30`.
+- Versioned batch summary and item-error contracts, plus CI and Slurm handoffs.
+- Revision-bound benchmark of the original OpenMM PR 5368 implementation.
 
-## v0.1 alpha release contract
+## Alpha release contract
 
-A v0.1 release is valid only when all of these conditions hold:
+An alpha release is valid only when all of these conditions hold:
 
-- all v0.1 gates listed in `CONTEXT.md` pass from a clean clone;
+- all gates listed in `CONTEXT.md` pass from a clean clone;
 - the source tag and archive checksum are public;
+- the exact OCI tag is anonymously pullable and passes the documented smoke;
 - the tagged static web build is deployed at
   <https://constraintguard.lyfar.com>;
 - the production no-egress browser test passes;
 - the tag documents supported inputs, limits, licenses, and known gaps.
 
-The first alpha remains experimental even when every item above passes.
+Every alpha remains experimental even when every item above passes. Release
+specific boundaries live under `docs/releases/`.
 
 ## Scientific validation
 

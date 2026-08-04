@@ -70,19 +70,24 @@ export function DemoSelector({
         })}
       </div>
       {onSelectReference && layout === "grid" && (
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-faint">
-          <span>Stored references:</span>
-          {DEMO_FIXTURES.map((demo) => (
-            <button
-              key={demo.id}
-              type="button"
-              className="underline decoration-border-strong underline-offset-2 hover:text-ink"
-              onClick={() => onSelectReference(demo.id)}
-            >
-              Stored result: {demo.label}
-            </button>
-          ))}
-        </div>
+        <details className="text-[11px] text-ink-faint">
+          <summary className="w-fit cursor-pointer underline decoration-border-strong underline-offset-2 hover:text-ink">
+            Fixture reference data (advanced)
+          </summary>
+          <p className="mt-1">Stored reports are comparison data, not a live check.</p>
+          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+            {DEMO_FIXTURES.map((demo) => (
+              <button
+                key={demo.id}
+                type="button"
+                className="underline decoration-border-strong underline-offset-2 hover:text-ink"
+                onClick={() => onSelectReference(demo.id)}
+              >
+                Stored result: {demo.label}
+              </button>
+            ))}
+          </div>
+        </details>
       )}
     </div>
   );
@@ -151,7 +156,7 @@ export function OpenMMFileButton({
       />
       <Button variant={variant} onClick={() => inputRef.current?.click()}>
         <UploadSimpleIcon weight="bold" className="size-4" aria-hidden />
-        OpenMM XML + PDB
+        OpenMM System XML (+ optional PDB)
       </Button>
     </>
   );

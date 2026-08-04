@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-repo_root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd -P)
+repo_root=$(CDPATH='' cd -- "$(dirname "$0")/.." && pwd -P)
 wasm_pack_version=$(wasm-pack --version)
 
 if [ "$wasm_pack_version" != "wasm-pack 0.15.0" ]; then

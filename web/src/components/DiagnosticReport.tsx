@@ -1,4 +1,4 @@
-import { SealCheckIcon } from "@phosphor-icons/react";
+import { SealCheckIcon, ShieldWarningIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { FindingCard } from "@/components/FindingCard";
 import { ModelInspector } from "@/components/ModelInspector";
@@ -22,6 +22,10 @@ export function DiagnosticReport({
 }) {
   const { findings, model } = result;
   const coverage = result.summary.coverage;
+  const noApplicableChecks =
+    result.summary.finding_count === 0 &&
+    coverage.exact_complete_triangles_examined === 0 &&
+    coverage.openmm_bounded_hinge_components_recognized === 0;
   const [selectedId, setSelectedId] = useState<string | null>(findings[0]?.id ?? null);
   const [showLargeModel, setShowLargeModel] = useState(false);
   const largeModel = model.atoms.length + model.constraints.length > 2_000;
@@ -117,17 +121,32 @@ export function DiagnosticReport({
           {findings.length === 0 ? (
             <Panel>
               <PanelBody className="flex items-center gap-3 py-8">
-                <SealCheckIcon weight="fill" className="size-6 text-sev-ok" aria-hidden />
+                {noApplicableChecks ? (
+                  <ShieldWarningIcon weight="fill" className="size-6 text-sev-info" aria-hidden />
+                ) : (
+                  <SealCheckIcon weight="fill" className="size-6 text-sev-ok" aria-hidden />
+                )}
                 <div>
-                  <p className="font-medium text-ink">No covered violation found</p>
-                  <p className="text-[13px] text-ink-muted">
-                    Examined {coverage.exact_complete_triangles_examined} complete constraint
-                    triangles. Recognized {coverage.openmm_bounded_hinge_components_recognized}{" "}
-                    bounded OpenMM hinge components; {coverage.openmm_hinge_static_warnings}{" "}
-                    produced a static/not-evaluated warning. This browser build does not run the
-                    optional pinned numerical screen. This is not a full-system, solver,
-                    force-field, or biological safety result.
+                  <p className="font-medium text-ink">
+                    {noApplicableChecks ? "No applicable checks" : "No covered violation found"}
                   </p>
+                  {noApplicableChecks ? (
+                    <p className="text-[13px] text-ink-muted">
+                      No implemented check applied to this input. The checker found 0 complete
+                      constraint triangles and 0 supported hinge patterns. This result does not test
+                      triangle consistency, solver stability, force-field validity, or biological
+                      safety.
+                    </p>
+                  ) : (
+                    <p className="text-[13px] text-ink-muted">
+                      Examined {coverage.exact_complete_triangles_examined} complete constraint
+                      triangles. Recognized {coverage.openmm_bounded_hinge_components_recognized}{" "}
+                      bounded OpenMM hinge components; {coverage.openmm_hinge_static_warnings}{" "}
+                      produced a static/not-evaluated warning. This browser build does not run the
+                      optional pinned numerical screen. This is not a full-system, solver,
+                      force-field, or biological safety result.
+                    </p>
+                  )}
                 </div>
               </PanelBody>
             </Panel>
@@ -136,6 +155,7 @@ export function DiagnosticReport({
               <FindingCard
                 key={finding.id}
                 finding={finding}
+                atoms={model.atoms}
                 index={i}
                 selected={selected?.id === finding.id}
                 onSelect={() => setSelectedId(finding.id)}

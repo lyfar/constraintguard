@@ -67,6 +67,14 @@ pub fn import_openmm_graph(
     }
 
     let parts = parse_system(system_xml)?;
+    let resolved_engine_version = if engine_version == "auto" {
+        parts
+            .serialized_openmm_version
+            .as_deref()
+            .unwrap_or("unknown")
+    } else {
+        engine_version
+    };
     let (elements, positions, labels) = match pdb {
         Some(payload) => {
             let parsed = parse_pdb(payload)?;
@@ -92,7 +100,7 @@ pub fn import_openmm_graph(
         pdb,
         system_name,
         pdb_name,
-        engine_version,
+        resolved_engine_version,
         &parts,
         elements,
         positions,

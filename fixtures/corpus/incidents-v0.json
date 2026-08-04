@@ -1,0 +1,118 @@
+{
+  "schema_version": "constraintguard-incident-corpus-v0",
+  "retrieved_at": "2026-08-04",
+  "release_gate": "one public positive replay plus authored exact-oracle controls",
+  "cases": [
+    {
+      "case_id": "openmm-3603-minimal",
+      "classification": "public_incident_reconstruction",
+      "source_url": "https://github.com/openmm/openmm/issues/3603",
+      "source_revision_or_comment_id": "issue-3603; comments 1130135854, 1131985806, 1190576405",
+      "source_license_status": "numeric facts referenced; user attachment not redistributed",
+      "reconstruction_recipe": "fixtures/PROVENANCE.md#openmm-issue-3603-replay",
+      "fixtures": [
+        {
+          "path": "fixtures/openmm/issue-3603.system.xml",
+          "sha256": "7e35738c3f30415e4412e4ee557785239b3e30114a8d7e1d937e67d5b9b883fd"
+        },
+        {
+          "path": "fixtures/openmm/issue-3603.pdb",
+          "sha256": "a2c73ff159c1a8fab374e7e186480e2f6189cbc8610bd14a17744b765cfcacaf"
+        }
+      ],
+      "expected_applicability": {
+        "complete_triangles": 2,
+        "supported_hinges": 1
+      },
+      "expected_result": "warn",
+      "expected_numerical_result": "risk-signal",
+      "oracle_runtime": "OpenMM 8.5.2 Reference"
+    },
+    {
+      "case_id": "synthetic-feasible-triangle",
+      "classification": "authored_exact_oracle_control",
+      "source_url": null,
+      "source_revision_or_comment_id": null,
+      "source_license_status": "CC0-1.0 project-authored fixture",
+      "reconstruction_recipe": "fixtures/PROVENANCE.md",
+      "fixtures": [
+        {
+          "path": "fixtures/corpus/smoke/feasible-triangle.system.xml",
+          "sha256": "79d148cf6b3786205697257e783330ff3817b2fb0c12038f4453e46bc607648b"
+        }
+      ],
+      "expected_applicability": {
+        "complete_triangles": 1,
+        "supported_hinges": 0
+      },
+      "expected_result": "pass",
+      "expected_numerical_result": null,
+      "oracle_runtime": "exact rational arithmetic"
+    },
+    {
+      "case_id": "synthetic-degenerate-triangle",
+      "classification": "authored_exact_oracle_control",
+      "source_url": null,
+      "source_revision_or_comment_id": null,
+      "source_license_status": "CC0-1.0 project-authored fixture",
+      "reconstruction_recipe": "fixtures/PROVENANCE.md",
+      "fixtures": [
+        {
+          "path": "fixtures/openmm/degenerate-linear.system.xml",
+          "sha256": "51d251757740a3ebe900c36d0b8253be901a42e7576b2c5927e50b133637fdc9"
+        }
+      ],
+      "expected_applicability": {
+        "complete_triangles": 1,
+        "supported_hinges": 0
+      },
+      "expected_result": "warn",
+      "expected_numerical_result": null,
+      "oracle_runtime": "exact rational arithmetic"
+    },
+    {
+      "case_id": "synthetic-impossible-triangle",
+      "classification": "authored_exact_oracle_control",
+      "source_url": null,
+      "source_revision_or_comment_id": null,
+      "source_license_status": "CC0-1.0 project-authored fixture",
+      "reconstruction_recipe": "fixtures/PROVENANCE.md",
+      "fixtures": [
+        {
+          "path": "fixtures/openmm/impossible-triangle.system.xml",
+          "sha256": "b58849348b4257c96c703ba5c98ebae59eb35a795fa445a1b25bc2fce8057c09"
+        }
+      ],
+      "expected_applicability": {
+        "complete_triangles": 1,
+        "supported_hinges": 0
+      },
+      "expected_result": "fail",
+      "expected_numerical_result": null,
+      "oracle_runtime": "exact rational arithmetic"
+    }
+  ],
+  "known_remote_counterexamples": [
+    {
+      "case_id": "openmm-3856-singular-star",
+      "source_url": "https://github.com/openmm/openmm/issues/3856",
+      "fixture_committed": false,
+      "reason": "issue attachment has no explicit redistribution license",
+      "expected_current_coverage": "no complete triangle; current checker does not detect it"
+    },
+    {
+      "case_id": "openmm-1099-valid-unequal-triangle",
+      "source_url": "https://github.com/openmm/openmm/issues/1099",
+      "fixture_committed": false,
+      "reason": "linked user gist has no explicit redistribution license",
+      "expected_current_coverage": "valid complete triangle negative control"
+    },
+    {
+      "case_id": "openff-720-uniform-unit-scale",
+      "source_url": "https://github.com/openforcefield/openff-interchange/issues/720",
+      "fixture_committed": false,
+      "reason": "uniform scaling remains geometrically feasible and is outside this predicate",
+      "expected_current_coverage": "not detected by design"
+    }
+  ]
+}

@@ -133,12 +133,24 @@ pub(super) fn parse_pdb(payload: &str) -> Result<PdbAtoms, String> {
         }
         elements.push(element.to_string());
         positions.push(Some(position));
-        labels.push(Some(
-            line[12..16]
-                .trim()
-                .to_string()
-                .or_else_index(elements.len()),
-        ));
+        let atom_name = line[12..16].trim().to_string().or_else_index(serial);
+        let residue = format!(
+            "{}{}{}",
+            line[17..20].trim(),
+            line[22..26].trim(),
+            line[26..27].trim()
+        );
+        let mut identity = String::new();
+        for component in [line[21..22].trim(), residue.as_str(), atom_name.as_str()] {
+            if component.is_empty() {
+                continue;
+            }
+            if !identity.is_empty() {
+                identity.push(':');
+            }
+            identity.push_str(component);
+        }
+        labels.push(Some(identity));
         require_count(elements.len(), MAX_ATOMS, "PDB atom")?;
     }
     if elements.is_empty() {

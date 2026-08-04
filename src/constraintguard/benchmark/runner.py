@@ -19,12 +19,45 @@ from constraintguard.contracts import CONTRACTS, validate_trusted_instance
 from constraintguard.jsonio import dumps_json
 
 from .cache import load_prepared_metadata, prepared_paths
-from .manifest import CorpusManifest, bytes_sha256
+from .manifest import CorpusManifest, bytes_sha256, file_sha256
 from .mutations import controlled_triangle_cases
 
 _REQUIRED_PUBLIC_SYSTEMS = 100
 _MAX_FALSE_POSITIVE_RATE = 0.001
 _MAX_SCAN_MS = 5_000.0
+
+
+def _evidence_environment(repository_root: Path, binary: Path) -> dict[str, Any]:
+    """Bind a benchmark receipt to the exact source checkout and executable bytes."""
+    revision = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repository_root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    dirty = bool(
+        subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=repository_root,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    )
+    try:
+        binary_name = str(binary.relative_to(repository_root))
+    except ValueError:
+        binary_name = binary.name
+    return {
+        "os": platform.system(),
+        "architecture": platform.machine(),
+        "python": platform.python_version(),
+        "repository_revision": revision,
+        "repository_dirty": dirty,
+        "native_analyzer": binary_name,
+        "native_analyzer_sha256": file_sha256(binary),
+    }
 
 
 def _build_core(root: Path) -> Path:
@@ -234,6 +267,7 @@ def run_offline_smoke(
     report = {
         "schema_version": "constraintguard-offline-smoke-v0",
         "created_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
+        "environment": _evidence_environment(repository_root, binary),
         "case_count": len(outcomes),
         "correct_count": sum(item["correct"] for item in outcomes),
         "overall_pass": all(item["correct"] for item in outcomes),
@@ -300,12 +334,7 @@ def run_benchmark(
             "sha256": manifest.sha256,
             "declared_public_count": manifest.public_count,
         },
-        "environment": {
-            "os": platform.system(),
-            "architecture": platform.machine(),
-            "python": platform.python_version(),
-            "native_analyzer": str(binary.relative_to(repository_root)),
-        },
+        "environment": _evidence_environment(repository_root, binary),
         "public": {
             "required_count": _REQUIRED_PUBLIC_SYSTEMS,
             "completed_count": completed_count,

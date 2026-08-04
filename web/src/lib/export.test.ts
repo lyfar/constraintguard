@@ -23,8 +23,8 @@ describe("buildReproBundle", () => {
     expect(bundle.checker.source).toBe("stored-reference");
     expect(bundle.input_graph.source.name).toBe("impossible-triangle");
     expect(bundle.diagnostic_result?.summary.status).toBe("fail");
-    expect(bundle.tool.ui_version).toBe("0.1.0");
-    expect(UI_VERSION).toBe("0.1.0");
+    expect(bundle.tool.ui_version).toBe("0.2.0");
+    expect(UI_VERSION).toBe("0.2.0");
   });
 
   it("records the absence of a computed diagnostic", () => {

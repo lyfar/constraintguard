@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import init, { check_graph, import_lammps_fixture, import_openmm } from "@constraintguard/wasm";
+import init, { analyze, import_lammps_fixture, import_openmm } from "@constraintguard/wasm";
 import type { WorkerRequest, WorkerResponse } from "./protocol";
 
 /*
@@ -7,7 +7,7 @@ import type { WorkerRequest, WorkerResponse } from "./protocol";
   worker through the local wasm-pack package. No geometry is implemented here.
 */
 
-type CheckFn = (graphJson: string) => string;
+type CheckFn = (graphJson: string, runId: string, createdAt: string) => string;
 interface WasmFunctions {
   check: CheckFn;
   importOpenMM: typeof import_openmm;
@@ -17,7 +17,7 @@ let wasmFunctions: Promise<WasmFunctions> | undefined;
 
 async function loadWasm(): Promise<WasmFunctions> {
   wasmFunctions ??= init().then(() => ({
-    check: check_graph,
+    check: analyze,
     importOpenMM: import_openmm,
     importLammps: import_lammps_fixture,
   }));
@@ -51,7 +51,7 @@ self.onmessage = async (ev: MessageEvent<WorkerRequest>) => {
 
   try {
     if (req.type === "check") {
-      const raw = JSON.parse(wasm.check(JSON.stringify(req.graph)));
+      const raw = JSON.parse(wasm.check(JSON.stringify(req.graph), req.runId, req.createdAt));
       post({ type: "result", raw, elapsedMs: performance.now() - started });
       return;
     }

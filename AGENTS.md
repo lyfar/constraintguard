@@ -59,7 +59,7 @@ application.
 Run the complete repository gate when your change crosses subsystems:
 
 ```sh
-mise run check
+mise run ci
 ```
 
 Useful narrow gates:

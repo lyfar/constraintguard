@@ -8,9 +8,9 @@
     "engine_version": "8.5.2"
   },
   "atoms": [
-    {"id": 0, "element": "H", "position_nm": [0.0, 0.0, 0.0], "label": "H1"},
-    {"id": 1, "element": "H", "position_nm": [1.0, 0.0, 0.0], "label": "H2"},
-    {"id": 2, "element": "H", "position_nm": [2.0, 0.0, 0.0], "label": "H3"}
+    {"id": 0, "element": "H", "position_nm": [0.0, 0.0, 0.0], "label": "A:LIN1:H1"},
+    {"id": 1, "element": "H", "position_nm": [1.0, 0.0, 0.0], "label": "A:LIN1:H2"},
+    {"id": 2, "element": "H", "position_nm": [2.0, 0.0, 0.0], "label": "A:LIN1:H3"}
   ],
   "constraints": [
     {

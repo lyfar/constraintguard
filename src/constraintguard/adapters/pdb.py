@@ -59,7 +59,10 @@ def parse_pdb_atoms(payload: bytes) -> tuple[list[str], list[list[str]], list[st
         scale = length_scale("angstrom")
         positions_nm.append([format(coordinate * scale, "f") for coordinate in coordinates])
         elements.append(element)
-        labels.append(line[12:16].strip() or str(len(labels) + 1))
+        atom_name = line[12:16].strip() or str(serial)
+        residue = f"{line[17:20].strip()}{line[22:26].strip()}{line[26].strip()}"
+        identity = (line[21].strip(), residue, atom_name)
+        labels.append(":".join(component for component in identity if component))
     if not elements:
         raise ValueError("PDB input contains no ATOM or HETATM records")
     return elements, positions_nm, labels

@@ -11,7 +11,15 @@ const finding = parsed.result.findings[0];
 
 describe("FindingCard", () => {
   it("renders the finding so it is understandable without raw JSON", () => {
-    render(<FindingCard finding={finding} index={0} selected={false} onSelect={() => {}} />);
+    render(
+      <FindingCard
+        finding={finding}
+        atoms={parsed.result.model.atoms}
+        index={0}
+        selected={false}
+        onSelect={() => {}}
+      />,
+    );
     expect(screen.getByText("Impossible constrained triangle")).toBeInTheDocument();
     expect(screen.getByText(/cannot occur in Euclidean space/i)).toBeInTheDocument();
     // Exact evidence surfaced without reading JSON.
@@ -28,8 +36,48 @@ describe("FindingCard", () => {
 
   it("fires selection for 3D focus", () => {
     const onSelect = vi.fn();
-    render(<FindingCard finding={finding} index={0} selected={false} onSelect={onSelect} />);
+    render(
+      <FindingCard
+        finding={finding}
+        atoms={parsed.result.model.atoms}
+        index={0}
+        selected={false}
+        onSelect={onSelect}
+      />,
+    );
     screen.getByRole("button", { name: /Focus .* in the 3D model/i }).click();
     expect(onSelect).toHaveBeenCalledOnce();
+  });
+
+  it("shows the PDB identity for an affected atom when available", () => {
+    render(
+      <FindingCard
+        finding={finding}
+        atoms={[{ id: 0, element: "H", label: "A:IMP1:H1", position: [0, 0, 0] }]}
+        index={0}
+        selected={false}
+        onSelect={() => {}}
+      />,
+    );
+
+    expect(screen.getByText("atom 0 · A:IMP1:H1")).toBeInTheDocument();
+  });
+
+  it("gives a hinge warning a runnable CLI handoff", () => {
+    render(
+      <FindingCard
+        finding={{ ...finding, kind: "openmm_hinge_review", severity: "warning" }}
+        atoms={parsed.result.model.atoms}
+        index={0}
+        selected={false}
+        onSelect={() => {}}
+      />,
+    );
+    expect(screen.getByText("Run the pinned numerical screen")).toBeInTheDocument();
+    expect(screen.getByText(/constraintguard check openmm SYSTEM\.xml/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /CLI instructions/i })).toHaveAttribute(
+      "href",
+      expect.stringContaining("docs/cli.md"),
+    );
   });
 });

@@ -22,13 +22,22 @@ Scientific additions need:
 Do not broaden a claim from a fixture or benchmark result. Controlled
 mutations stay outside the valid-public denominator.
 
+Use the worked routes for [adding an adapter](docs/contributing/adapters.md)
+and [adding a predicate](docs/contributing/predicates.md). They name the exact
+ownership, fixture, contract, and parity seams.
+
 ## Development setup
 
 ```sh
 mise install
 uv sync
-mise run check
+bun install --cwd web --frozen-lockfile --ignore-scripts
+(cd web && bunx playwright install chromium)
+mise run ci
 ```
+
+The full gate requires a running Docker-compatible engine and the Playwright
+Chromium build installed above.
 
 Run narrow subsystem checks while working. Run the full gate before requesting
 review. Report any skipped check and its missing prerequisite.
@@ -65,3 +74,4 @@ Submit only material that you have the right to contribute, and record any
 third-party terms in the provenance and notice files.
 
 Follow `CODE_OF_CONDUCT.md` in project spaces.
+Support scope and response expectations are in [SUPPORT.md](SUPPORT.md).

@@ -33,10 +33,10 @@ SOURCE_HASHES = {
         "f683d053b256a05223d46145c71ca4edb992232891fbb9a7bbf7627886ebcb99"
     ),
     "fixtures/demo/chemist/degenerate-openmm.graph.json": (
-        "350ce5ab219946fc75ba982a4088c919b271e83b953b046533c02cc5f759139f"
+        "232ecebc5a6321573476451dbb4f654a1e8908e8402707d582707195afabf44e"
     ),
     "fixtures/demo/chemist/impossible-openmm.graph.json": (
-        "4ee990eb740215f27188d07075a337ea26d0266e6f16a143982d2e9db17872a9"
+        "cb6adfda34c80d67f6ef00e02c9a176855f06074cb552912358ffd84ec3e573b"
     ),
 }
 

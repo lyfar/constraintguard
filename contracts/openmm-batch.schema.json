@@ -42,6 +42,23 @@
           "engine_version": {
             "type": "string",
             "minLength": 1
+          },
+          "platform": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "tolerance": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "particle_order_confirmed": {
+            "type": "boolean"
           }
         }
       }

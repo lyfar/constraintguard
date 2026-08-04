@@ -1,8 +1,11 @@
 name: CI
 
 on:
+  workflow_call:
   pull_request:
   push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -11,43 +14,35 @@ jobs:
   rust-python:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e36c90d9ab29c415a2384db3006f3ec8a8cc654 # v4.2.4
         with:
           cache: true
       - run: rustup component add --toolchain 1.96.0 rustfmt clippy
       - run: uv sync --frozen
-      - run: mise run check
+      - run: mise run ci-rust-python
 
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e36c90d9ab29c415a2384db3006f3ec8a8cc654 # v4.2.4
         with:
           cache: true
       - run: rustup target add wasm32-unknown-unknown
       - run: uv sync --frozen
-      - run: mise run wasm-build
-      - name: Record this runner's canonical WASM build
-        run: |
-          sha256sum \
-            crates/constraintguard-wasm/pkg/wasm_bg.wasm \
-            crates/constraintguard-wasm/pkg/wasm.js \
-            crates/constraintguard-wasm/pkg/package.json \
-            > "$RUNNER_TEMP/constraintguard-wasm.sha256"
       - run: bun install --cwd web --frozen-lockfile --ignore-scripts
-      - run: mise run wasm-parity
-      - run: mise run web-check
-      - run: mise run web-build
-      - name: Verify deploy headers are present in the static output
-        run: cmp web/public/_headers web/dist/_headers
-      - name: Verify third-party notices ship unchanged
-        run: |
-          cmp THIRD_PARTY_NOTICES.md web/public/THIRD_PARTY_NOTICES.txt
-          cmp web/public/THIRD_PARTY_NOTICES.txt web/dist/THIRD_PARTY_NOTICES.txt
       - run: bunx playwright install --with-deps chromium
         working-directory: web
-      - run: bun run --cwd web e2e
-      - name: Verify repeated WASM builds are stable on this runner
-        run: sha256sum --check "$RUNNER_TEMP/constraintguard-wasm.sha256"
+      - run: mise run ci-web
+      - name: Retain browser evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: web-ci-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            web/dist/
+            web/playwright-report/
+            web/test-results/
+          if-no-files-found: warn
+          retention-days: 14

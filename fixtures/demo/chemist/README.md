@@ -57,8 +57,8 @@ All authored inputs and demo outputs are CC0-1.0 under `fixtures/LICENSE`
 | `fixtures/openmm/impossible-triangle.system.xml` | `b58849348b4257c96c703ba5c98ebae59eb35a795fa445a1b25bc2fce8057c09` |
 | `fixtures/openmm/impossible-triangle.pdb` | `d199feed69115f1d88beee09f172fc059c2fa324c57d7853a21e645a80a8453f` |
 | `fixtures/demo/chemist/valid-lammps.graph.json` | `f683d053b256a05223d46145c71ca4edb992232891fbb9a7bbf7627886ebcb99` |
-| `fixtures/demo/chemist/degenerate-openmm.graph.json` | `350ce5ab219946fc75ba982a4088c919b271e83b953b046533c02cc5f759139f` |
-| `fixtures/demo/chemist/impossible-openmm.graph.json` | `4ee990eb740215f27188d07075a337ea26d0266e6f16a143982d2e9db17872a9` |
+| `fixtures/demo/chemist/degenerate-openmm.graph.json` | `232ecebc5a6321573476451dbb4f654a1e8908e8402707d582707195afabf44e` |
+| `fixtures/demo/chemist/impossible-openmm.graph.json` | `cb6adfda34c80d67f6ef00e02c9a176855f06074cb552912358ffd84ec3e573b` |
 
 For OpenMM XML + PDB, the graph `source.sha256` hashes the domain-separated
 bytes `OpenMM System XML\0<xml>\0PDB\0<pdb>`. This binds both exact inputs
